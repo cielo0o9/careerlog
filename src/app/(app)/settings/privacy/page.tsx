@@ -31,7 +31,7 @@ export default function PrivacyPage() {
         <Row icon="spark" title="민감 정보 자동 가림" sub="회사 기밀 수치와 고객사명을 가려요" right={<Soon />} />
         <Row icon="doc" title="내 데이터 내보내기" sub="모든 기록을 파일로 받아요" href="/settings/export" />
         <Row icon="receipt" title="약관 및 정책" sub="이용약관, 개인정보처리방침" href="/terms" />
-        <Row icon="chart" title="샘플 데이터로 초기화" sub="테스트용: 처음 상태로 되돌려요" right={<button className="btn btn-secondary sm" onClick={() => { reset(); location.href = "/home"; }}>초기화</button>} />
+        <Row icon="chart" title="샘플 데이터로 초기화" sub="예시 기록이 있는 처음 상태로 되돌려요" right={<button className="btn btn-secondary sm" onClick={() => { reset(); location.href = "/home"; }}>초기화</button>} />
       </section>
       <section className="card divided" style={{ padding: "4px 18px" }}>
         <Row icon="bookmark" title="계정 삭제" sub="모든 기록과 포트폴리오가 영구 삭제돼요" href="/settings/delete" red />

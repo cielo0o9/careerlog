@@ -158,7 +158,7 @@ export default function RecordPage() {
             ))}
           </div>
           <div className="row" style={{ ["--gap" as string]: "6px" }}>{result.skills.map((s) => <span className="tag" key={s}>#{s}</span>)}</div>
-          {result.source === "sample" && <div className="notice warn small">API 키가 없어 샘플로 정리했어요. 키를 넣으면 Claude가 정리해요.</div>}
+          {result.source === "sample" && <div className="notice warn small">지금은 예시로 정리한 결과예요. 정식 버전에서는 AI가 답변을 직접 읽고 정리해요.</div>}
         </section>
       )}
       <div ref={endRef} />

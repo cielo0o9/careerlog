@@ -24,6 +24,7 @@ await build({
     "process.env.ANTHROPIC_MODEL": '""',
     "process.env.NEXT_PUBLIC_SUPABASE_URL": '""',
     "process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY": '""',
+    "process.env.NEXT_PUBLIC_SITE_URL": '"https://fitfolio.kr"', // 미리보기용 예시 주소 (실제 도메인은 배포 때 정함)
   },
   loader: { ".css": "empty" },
   plugins: [{

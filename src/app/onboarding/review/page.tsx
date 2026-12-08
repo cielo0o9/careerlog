@@ -42,7 +42,7 @@ export default function ReviewPage() {
         <h1 className="h-page">경험 {found.length}개를 찾았어요</h1>
         <p className="muted">저장할 경험을 확인하면 바로 시작할 수 있어요.</p>
       </div>
-      {source === "sample" && <div className="notice warn small">API 키가 없어서 샘플 경험을 보여드려요. 키를 넣으면 실제 이력서를 읽어요.</div>}
+      {source === "sample" && <div className="notice warn small">지금은 예시 경험을 보여드려요. 정식 버전에서는 AI가 올린 이력서를 직접 읽어요.</div>}
       {found.length === 0 ? (
         <div className="card stack center" style={{ alignItems: "center" }}>
           <Icon3D name="doc" size={56} /><b>경험을 찾지 못했어요</b>

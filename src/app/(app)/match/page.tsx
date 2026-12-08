@@ -172,7 +172,7 @@ export default function MatchPage() {
             <section className="card stack rise" style={{ ["--gap" as string]: "16px" }}>
               <SecHead title="요구 역량 매칭" right={<span className="t-cap muted">{match.skills.filter((s) => s.score >= 60).length} / {match.skills.length} 충족</span>} />
               {match.skills.map((s) => <SkillBar key={s.skill} skill={s.skill} score={s.score} />)}
-              {match.source === "sample" && <div className="notice warn small">API 키가 없어 샘플로 분석했어요.</div>}
+              {match.source === "sample" && <div className="notice warn small">지금은 예시로 분석한 결과예요. 정식 버전에서는 AI가 공고를 직접 읽어요.</div>}
             </section>
           </div>
           <div className="side-col">

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
 import { Icon, Icon3D, PageHeader } from "@/components/ui";
 
@@ -12,7 +12,9 @@ export default function SharePage() {
   const p = data.portfolios.find((x) => x.id === id);
   const [copied, setCopied] = useState(false);
   const [isPublic, setPublic] = useState(true);
-  const link = typeof window !== "undefined" ? `${window.location.origin}/portfolios/${id}` : "";
+  // 서버와 첫 화면이 같아야 해서, 주소는 화면이 뜬 뒤에 채워요
+  const [link, setLink] = useState("");
+  useEffect(() => { setLink(`${process.env.NEXT_PUBLIC_SITE_URL || window.location.origin}/portfolios/${id}`); }, [id]);
 
   return (
     <>
@@ -30,7 +32,7 @@ export default function SharePage() {
           <span>링크가 있는 사람만 보기</span>
           <input type="checkbox" checked={isPublic} onChange={(e) => setPublic(e.target.checked)} style={{ width: 22, height: 22, accentColor: "var(--p)" }} />
         </label>
-        <span className="small muted">다른 사람이 여는 공개 링크는 Supabase 연결 후 작동해요.</span>
+        <span className="small muted">링크를 받은 사람은 로그인 없이 포트폴리오를 볼 수 있어요. (정식 출시 후 열려요)</span>
       </section>
       <section className="card row" style={{ flexWrap: "nowrap" }}>
         <Icon3D name="doc" size={40} />
