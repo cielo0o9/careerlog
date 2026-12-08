@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { Avatar, Icon, Icon3D, Logo } from "./ui";
+import { Avatar, Icon, Logo } from "./ui";
 import { useStore } from "@/lib/store";
 
 const NAV = [
@@ -45,7 +45,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           <div className="row" style={{ ["--gap" as string]: "8px", flexWrap: "nowrap" }}>
             <Link href="/search" className="iconbtn mobile-only" aria-label="검색" style={{ display: undefined }}><Icon name="search" size={20} /></Link>
             <Link href="/notifications" className="iconbtn" aria-label="알림">
-              <Icon3D name="bell" size={24} />
+              <Icon name="bell" size={20} />
               {unread && <span className="dot" />}
             </Link>
             <Link href="/profile" className="row desk-only" style={{ ["--gap" as string]: "10px", textDecoration: "none", color: "var(--d)", fontWeight: 700, fontSize: 14 }}>

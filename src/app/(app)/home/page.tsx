@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useStore } from "@/lib/store";
-import { Avatar, Icon, Icon3D, PageHeader, PhotoCard, Ring, Stat } from "@/components/ui";
+import { Avatar, Icon, Icon3D, PageHeader, PhotoCard, Ring, SecHead, Stat } from "@/components/ui";
 import { CATEGORIES } from "@/lib/types";
 
 const CAT_ICON: Record<string, string> = { 프로젝트: "folder", 성과: "chart", "교육·자격": "cap", 리더십: "users", 수상: "award" };
@@ -24,23 +24,23 @@ export default function HomePage() {
             <Avatar name={profile.name} size={46} />
             <span className="stack" style={{ ["--gap" as string]: "2px" }}><span className="small muted">안녕하세요</span><b style={{ fontSize: 18 }}>{profile.name}님</b></span>
           </Link>
-          <Link href="/notifications" className="iconbtn" aria-label="알림" style={{ width: 46, height: 46 }}><Icon name="bell" size={20} />{unread && <span className="dot" />}</Link>
+          <Link href="/notifications" className="iconbtn" aria-label="알림"><Icon name="bell" size={20} />{unread && <span className="dot" />}</Link>
         </div>
         <div className="row" style={{ flexWrap: "nowrap", ["--gap" as string]: "10px" }}>
-          <Link href="/search" className="grow row" style={{ height: 52, borderRadius: 14, background: "#EBEDF3", padding: "0 16px", textDecoration: "none", color: "#9CA3AF", fontSize: 14, flexWrap: "nowrap" }}>
+          <Link href="/search" className="grow row" style={{ height: 52, borderRadius: 14, background: "var(--surface)", boxShadow: "var(--sh-1)", padding: "0 16px", textDecoration: "none", color: "var(--text-3)", fontSize: 14, flexWrap: "nowrap" }}>
             <Icon name="search" size={18} color="#9CA3AF" />기록, 프로젝트, 성과 검색
           </Link>
-          <Link href="/filter" aria-label="필터" style={{ width: 52, height: 52, borderRadius: 14, background: "var(--p)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Icon name="filter" size={22} color="#fff" /></Link>
+          <Link href="/filter" aria-label="필터" className="tap" style={{ width: 52, height: 52, borderRadius: 14, background: "var(--p)", boxShadow: "var(--sh-p)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Icon name="filter" size={22} color="#fff" /></Link>
         </div>
         <div className="row between" style={{ flexWrap: "nowrap", ["--gap" as string]: "6px" }}>
           {CATEGORIES.map((c) => (
-            <Link key={c} href={`/records?cat=${encodeURIComponent(c)}`} style={{ textDecoration: "none", color: "#374151", fontSize: 12, fontWeight: 600, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-              <span style={{ width: 58, height: 58, borderRadius: 18, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 6px 16px -10px rgba(30,27,75,.35)" }}><Icon3D name={CAT_ICON[c]} size={38} /></span>
+            <Link key={c} href={`/records?cat=${encodeURIComponent(c)}`} className="tap" style={{ textDecoration: "none", color: "var(--text-2)", fontSize: 12, fontWeight: 700, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+              <span style={{ width: 58, height: 58, borderRadius: 18, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "var(--sh-1)" }}><Icon3D name={CAT_ICON[c]} size={38} /></span>
               {c}
             </Link>
           ))}
         </div>
-        <Link href="/match" style={{ position: "relative", display: "block", height: 164, borderRadius: 24, overflow: "hidden", textDecoration: "none", boxShadow: "0 16px 30px -18px rgba(30,27,75,.6)" }}>
+        <Link href="/match" className="tap" style={{ position: "relative", display: "block", height: 164, borderRadius: 22, overflow: "hidden", textDecoration: "none", boxShadow: "var(--sh-2)", transition: "transform .15s" }}>
           <img src="/photos/banner.jpg" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(100deg, rgba(49,40,180,.95) 0%, rgba(79,70,229,.82) 52%, rgba(79,70,229,.1) 100%)" }} />
           <div className="stack" style={{ position: "absolute", inset: 0, padding: "20px 22px", color: "#fff", ["--gap" as string]: "6px" }}>
@@ -49,7 +49,7 @@ export default function HomePage() {
             <span style={{ alignSelf: "flex-start", marginTop: 8, height: 36, borderRadius: 999, background: "#fff", color: "var(--p)", padding: "0 16px", display: "flex", alignItems: "center", fontSize: 13, fontWeight: 800 }}>공고 붙여넣기</span>
           </div>
         </Link>
-        <div className="row between"><h2 className="h-sec">최근 기록</h2><Link href="/records" style={{ fontSize: 14, fontWeight: 700, textDecoration: "none" }}>전체 보기</Link></div>
+        <SecHead title="최근 기록" right={<Link href="/records">전체 보기</Link>} />
         {recent.length > 0 && (
           <div style={{ display: "grid", gridTemplateColumns: "1.15fr 1fr", gap: 10 }}>
             <PhotoCard href={`/records/${recent[0].id}`} src={recent[0].photo} title={recent[0].title} sub={recent[0].result} tag={recent[0].category} height={236} />

@@ -94,7 +94,7 @@ export function Field({ label, value, onChange, multiline, placeholder, type = "
     <label className="field">
       <span className="label">{label}</span>
       {multiline ? (
-        <textarea rows={2} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+        <textarea rows={Math.min(6, Math.max(2, Math.ceil((value || "").length / 26)))} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
       ) : (
         <input type={type} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
       )}
@@ -102,14 +102,19 @@ export function Field({ label, value, onChange, multiline, placeholder, type = "
   );
 }
 
-export function Ring({ pct, size = 96, label = "매칭도" }: { pct: number; size?: number; label?: string }) {
-  const inner = size - 20;
+export function Ring({ pct, size = 96, label = "매칭도", stroke = 9, bg = "#EEF0F4" }: { pct: number; size?: number; label?: string; stroke?: number; bg?: string }) {
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
   return (
-    <div style={{ width: size, height: size, borderRadius: "50%", background: `conic-gradient(var(--p) 0 ${pct}%, #EEF0F4 ${pct}% 100%)`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
-      role="img" aria-label={`${label} ${pct}%`}>
-      <div style={{ width: inner, height: inner, borderRadius: "50%", background: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-        <span style={{ fontSize: Math.round(size / 4), fontWeight: 800, color: "var(--p)" }}>{pct}%</span>
-        <span style={{ fontSize: 11, color: "var(--muted)" }}>{label}</span>
+    <div style={{ width: size, height: size, position: "relative", flexShrink: 0 }} role="img" aria-label={`${label} ${pct}%`}>
+      <svg width={size} height={size} style={{ transform: "rotate(-90deg)", display: "block" }} aria-hidden="true">
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={bg} strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--p)" strokeWidth={stroke} strokeLinecap="round"
+          strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} style={{ transition: "stroke-dashoffset .9s var(--ease)" }} />
+      </svg>
+      <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+        <span style={{ fontSize: Math.round(size / 4.2), fontWeight: 800, color: "var(--p)", letterSpacing: "-0.03em", lineHeight: 1.1 }}>{pct}%</span>
+        {size >= 80 && <span style={{ fontSize: 11, color: "var(--text-3)" }}>{label}</span>}
       </div>
     </div>
   );
@@ -118,14 +123,30 @@ export function Ring({ pct, size = 96, label = "매칭도" }: { pct: number; siz
 export function SkillBar({ skill, score }: { skill: string; score: number }) {
   const ok = score >= 60;
   return (
-    <div className="stack" style={{ ["--gap" as string]: "6px" }}>
-      <div className="row between" style={{ fontSize: 14 }}>
-        <b>{skill}</b>
-        <span style={{ color: ok ? "var(--p)" : "#D97706", fontWeight: 700 }}>{ok ? "충분해요" : "보완 필요"}</span>
+    <div className="stack" style={{ ["--gap" as string]: "8px" }}>
+      <div className="row between nowrap" style={{ fontSize: 14 }}>
+        <b className="ellipsis">{skill}</b>
+        <span style={{ color: ok ? "var(--p)" : "var(--warn)", fontWeight: 700, fontSize: 13, flexShrink: 0 }}>{ok ? "충분해요" : "보완 필요"}</span>
       </div>
-      <div className="bar"><span style={{ width: `${score}%`, background: ok ? "var(--p)" : "#D97706" }} /></div>
+      <div className="bar"><span style={{ width: `${score}%`, background: ok ? "var(--p)" : "var(--warn)" }} /></div>
     </div>
   );
+}
+
+export function Check({ on }: { on: boolean }) {
+  return <span className={`check ${on ? "on" : ""}`} aria-hidden="true">{on && <Icon name="check" size={14} color="#fff" stroke={3} />}</span>;
+}
+
+export function Typing() {
+  return <span className="typing" aria-label="입력 중"><i /><i /><i /></span>;
+}
+
+export function Toast({ children }: { children: ReactNode }) {
+  return <div className="toast" role="status"><Icon name="check" size={16} color="#34D399" stroke={3} />{children}</div>;
+}
+
+export function SecHead({ title, right }: { title: string; right?: ReactNode }) {
+  return <div className="sec-head"><h2 className="h-sec">{title}</h2>{right}</div>;
 }
 
 export function PhotoCard({ href, src, title, sub, tag, height = 220 }: { href: string; src?: string; title: string; sub: string; tag?: string; height?: number }) {
@@ -150,9 +171,9 @@ export function Stat({ icon, value, label, compact }: { icon: string; value: str
   return (
     <div className="card" style={{ padding: compact ? 12 : 18, display: "flex", alignItems: "center", gap: compact ? 8 : 14 }}>
       <Icon3D name={icon} size={compact ? 30 : 42} />
-      <div className="stack" style={{ ["--gap" as string]: "2px" }}>
-        <span style={{ fontSize: compact ? 19 : 24, fontWeight: 800, letterSpacing: "-0.5px" }}>{value}</span>
-        <span className="small muted">{label}</span>
+      <div className="stack" style={{ ["--gap" as string]: "0px", minWidth: 0 }}>
+        <span style={{ fontSize: compact ? 20 : 24, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.3 }}>{value}</span>
+        <span className="t-cap muted ellipsis">{label}</span>
       </div>
     </div>
   );
@@ -178,15 +199,15 @@ export function PageHeader({ title, sub, actions, back, mobileRight, mobileTitle
         </div>
       </div>
       {back ? (
-        <div className="mobile-flex mob-head">
+        <div className="mobile-flex mob-head appbar">
           <Link href={back.href} className="iconbtn" aria-label={`${back.label}(으)로 돌아가기`}><Icon name="back" size={20} /></Link>
           <h1 className="mh-title">{mobileTitle ?? title}</h1>
           <span style={{ minWidth: 44, display: "flex", justifyContent: "flex-end" }}>{mobileRight}</span>
         </div>
       ) : (
         <div className="mobile-flex mob-head">
-          <div className="stack" style={{ ["--gap" as string]: "4px" }}>
-            <h1 className="h-page" style={{ fontSize: 24 }}>{mobileTitle ?? title}</h1>
+          <div className="stack" style={{ ["--gap" as string]: "2px", paddingTop: 8 }}>
+            <h1 className="h-page">{mobileTitle ?? title}</h1>
             {sub && <span className="small muted">{sub}</span>}
           </div>
           <span className="row" style={{ ["--gap" as string]: "8px", flexWrap: "nowrap" }}>{mobileRight}</span>
@@ -211,7 +232,7 @@ export function Soon() {
 
 export function Empty({ icon, title, sub, action }: { icon: string; title: string; sub?: string; action?: ReactNode }) {
   return (
-    <div className="card center stack" style={{ alignItems: "center", padding: 40 }}>
+    <div className="card center stack" style={{ alignItems: "center", padding: "40px 24px", ["--gap" as string]: "10px" }}>
       <Icon3D name={icon} size={64} />
       <b style={{ fontSize: 17 }}>{title}</b>
       {sub && <span className="muted small">{sub}</span>}
