@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { useStore } from "@/lib/store";
 import { CATEGORIES, type Category } from "@/lib/types";
-import { Chip, Empty, Icon, Icon3D, PageHeader, Stat } from "@/components/ui";
+import { Chip, Empty, Icon, Icon3D, MobileIconLink, PageHeader, Stat } from "@/components/ui";
 
 const CAT_ICON: Record<string, string> = { 프로젝트: "folder", 성과: "chart", "교육·자격": "cap", 리더십: "users", 수상: "award" };
 
@@ -18,20 +18,20 @@ function RecordsInner() {
 
   return (
     <>
-      <PageHeader title="내 기록" sub={`쌓인 경험 ${data.records.length}개`}
+      <PageHeader title="내 기록" sub={`쌓인 경험 ${data.records.length}개`} mobileRight={<><MobileIconLink href="/search" icon="search" label="검색" /><MobileIconLink href="/record" icon="plus" label="새 기록" /></>}
         actions={<><Link href="/onboarding/import" className="btn btn-secondary sm">이력서 가져오기</Link><Link href="/record" className="btn btn-primary sm"><Icon name="plus" size={16} color="#fff" />새 기록</Link></>} />
-      <div className="grid" style={{ ["--min" as string]: "160px" }}>
-        <Stat icon="doc" value={data.records.length} label="누적 기록" />
-        <Stat icon="folder" value={data.records.filter((r) => r.category === "프로젝트").length} label="프로젝트" />
-        <Stat icon="chart" value={data.records.filter((r) => /\d/.test(r.result)).length} label="수치 성과" />
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 10 }}>
+        <Stat compact icon="doc" value={data.records.length} label="누적 기록" />
+        <Stat compact icon="folder" value={data.records.filter((r) => r.category === "프로젝트").length} label="프로젝트" />
+        <Stat compact icon="chart" value={data.records.filter((r) => /\d/.test(r.result)).length} label="수치 성과" />
       </div>
       <section className="card stack">
         <div className="row between">
-          <div className="row" style={{ ["--gap" as string]: "8px" }}>
+          <div className="row" style={{ ["--gap" as string]: "8px", flexWrap: "nowrap", overflowX: "auto", maxWidth: "100%" }}>
             <Chip small on={!cat} onClick={() => setCat(null)}>전체</Chip>
             {CATEGORIES.map((c) => <Chip small key={c} on={cat === c} onClick={() => setCat(c)}>{c}</Chip>)}
           </div>
-          <Link href="/search" className="btn btn-secondary sm"><Icon name="search" size={16} />검색</Link>
+          <Link href="/search" className="btn btn-secondary sm desk-only"><Icon name="search" size={16} />검색</Link>
         </div>
         {list.length === 0 ? (
           <Empty icon="doc" title="이 카테고리에는 아직 기록이 없어요" action={<Link href="/record" className="btn btn-light sm">기록하기</Link>} />

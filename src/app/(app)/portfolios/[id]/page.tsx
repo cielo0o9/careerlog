@@ -33,7 +33,7 @@ export default function PreviewPage() {
   return (
     <>
       <div className="no-print">
-        <PageHeader title="포트폴리오 미리보기" sub="문장을 눌러 바로 고칠 수 있어요" back={{ href: "/portfolios", label: "내 포트폴리오" }} />
+        <PageHeader title="포트폴리오 미리보기" mobileTitle="미리보기" sub="문장을 눌러 바로 고칠 수 있어요" back={{ href: "/portfolios", label: "내 포트폴리오" }} mobileRight={<button className="iconbtn" aria-label="내보내기" onClick={exportPdf}><Icon name="share" size={18} /></button>} />
       </div>
       <div className="cols">
         <article className="card flush main-col print-doc" style={{ boxShadow: "0 30px 60px -40px rgba(30,27,75,.5)", gap: 0 }}>

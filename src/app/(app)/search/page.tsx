@@ -14,7 +14,7 @@ export default function SearchPage() {
 
   return (
     <>
-      <PageHeader title="검색" sub={t ? `"${q}" 검색 결과 ${recs.length + pfs.length}개` : "기록과 포트폴리오를 찾아요"} />
+      <PageHeader title="검색" back={{ href: "/home", label: "홈" }} sub={t ? `"${q}" 검색 결과 ${recs.length + pfs.length}개` : "기록과 포트폴리오를 찾아요"} />
       <label style={{ height: 56, borderRadius: 16, background: "#fff", border: "2px solid var(--p)", display: "flex", alignItems: "center", gap: 10, padding: "0 18px" }}>
         <Icon name="search" size={20} color="var(--p)" />
         <input autoFocus aria-label="검색어" value={q} onChange={(e) => setQ(e.target.value)} placeholder="예: 결제, 리서치, 온보딩" style={{ border: 0, outline: "none", fontSize: 17, width: "100%" }} />

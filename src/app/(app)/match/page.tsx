@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { uid, useStore } from "@/lib/store";
 import type { JobAnalysis, Portfolio, SkillMatch } from "@/lib/types";
-import { Icon, Icon3D, PageHeader, Ring, SkillBar } from "@/components/ui";
+import { Icon, Icon3D, MobileIconLink, PageHeader, Ring, SkillBar } from "@/components/ui";
 
 type MatchOut = {
   match_score: number;
@@ -66,7 +66,7 @@ export default function MatchPage() {
 
   return (
     <>
-      <PageHeader title="공고 맞춤 포트폴리오" sub="공고의 요구 역량과 내 기록을 비교해요" actions={<Link href="/jobs" className="btn btn-secondary sm">분석한 공고</Link>} />
+      <PageHeader title="공고 맞춤 포트폴리오" mobileTitle="공고 매칭" mobileRight={<MobileIconLink href="/jobs" icon="doc" label="분석한 공고" />} sub="공고의 요구 역량과 내 기록을 비교해요" actions={<Link href="/jobs" className="btn btn-secondary sm">분석한 공고</Link>} />
       {tooFew && (
         <div className="notice warn"><Icon3D name="spark" size={28} /><span className="grow">기록이 2개 이상이면 매칭이 정확해져요.</span><Link href="/record" className="btn btn-light sm">기록하기</Link></div>
       )}

@@ -1,0 +1,43 @@
+"use client";
+
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { useState } from "react";
+import { useStore } from "@/lib/store";
+import { Icon, Icon3D, PageHeader } from "@/components/ui";
+
+export default function SharePage() {
+  const { id } = useParams<{ id: string }>();
+  const { data } = useStore();
+  const p = data.portfolios.find((x) => x.id === id);
+  const [copied, setCopied] = useState(false);
+  const [isPublic, setPublic] = useState(true);
+  const link = typeof window !== "undefined" ? `${window.location.origin}/portfolios/${id}` : "";
+
+  return (
+    <>
+      <PageHeader title="공유하기" back={{ href: `/pay/done/${id}`, label: "결제 완료" }} />
+      <h2 style={{ fontSize: 24, fontWeight: 800, lineHeight: 1.35 }}>포트폴리오를<br />내보낼 준비가 됐어요</h2>
+      <section className="card stack">
+        <b>공유 링크</b>
+        <div className="row" style={{ flexWrap: "nowrap", ["--gap" as string]: "8px" }}>
+          <span className="grow" style={{ height: 46, borderRadius: 12, background: "#F5F6FA", display: "flex", alignItems: "center", padding: "0 12px", fontSize: 13, overflow: "hidden", whiteSpace: "nowrap" }}>{link}</span>
+          <button className="btn sm" style={{ background: copied ? "#10B981" : "var(--l)", color: copied ? "#fff" : "var(--p)" }} onClick={() => { navigator.clipboard?.writeText(link); setCopied(true); }}>
+            <Icon name={copied ? "check" : "link"} size={14} color={copied ? "#fff" : "var(--p)"} stroke={3} />{copied ? "복사됨" : "복사"}
+          </button>
+        </div>
+        <label className="row between" style={{ fontSize: 14, cursor: "pointer" }}>
+          <span>링크가 있는 사람만 보기</span>
+          <input type="checkbox" checked={isPublic} onChange={(e) => setPublic(e.target.checked)} style={{ width: 22, height: 22, accentColor: "var(--p)" }} />
+        </label>
+        <span className="small muted">다른 사람이 여는 공개 링크는 Supabase 연결 후 작동해요.</span>
+      </section>
+      <section className="card row" style={{ flexWrap: "nowrap" }}>
+        <Icon3D name="doc" size={40} />
+        <span className="grow stack" style={{ ["--gap" as string]: "3px" }}><b>PDF로 저장</b><span className="small muted">{p ? `${p.position} 포트폴리오` : "포트폴리오"}</span></span>
+        <Link href={`/portfolios/${id}`} className="btn btn-light sm">열기</Link>
+      </section>
+      <Link href="/portfolios" className="btn btn-primary block">내 포트폴리오 보기</Link>
+    </>
+  );
+}

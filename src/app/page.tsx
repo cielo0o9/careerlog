@@ -48,7 +48,7 @@ export default function Landing() {
             <h1 style={{ fontSize: "clamp(38px, 5.2vw, 60px)", fontWeight: 800, lineHeight: 1.2, letterSpacing: -1.5 }}>기록만 하세요.<br />포트폴리오는<br /><span style={{ color: "var(--p)" }}>커리로그</span>가.</h1>
             <p style={{ fontSize: 19, lineHeight: 1.65, color: "#4B5563" }}>AI 질문에 답하면 경력이 성과 중심으로 정리되고, 공고 하나만 넣으면 맞춤 포트폴리오가 완성돼요.</p>
             <WaitlistForm />
-            <span className="small muted">사전 신청하면 첫 포트폴리오 1건 무료</span>
+            <span className="small muted">사전 신청하면 첫 포트폴리오 1건 무료 · <Link href="/welcome" style={{ fontWeight: 700 }}>앱 미리 써보기</Link></span>
           </div>
           <div className="row" style={{ flex: "1 1 380px", justifyContent: "center", ["--gap" as string]: "0px", flexWrap: "nowrap" }}>
             <div style={{ transform: "translateY(30px) rotate(-4deg)", marginRight: -50 }}><Phone src="/photos/office.jpg" scale={0.9} /></div>

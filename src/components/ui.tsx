@@ -135,45 +135,73 @@ export function PhotoCard({ href, src, title, sub, tag, height = 220 }: { href: 
       <div className="pc-body">
         {tag ? <span className="pc-tag">{tag}</span> : <span />}
         <div className="row between" style={{ alignItems: "flex-end", flexWrap: "nowrap" }}>
-          <div className="stack" style={{ ["--gap" as string]: "3px" }}>
-            <b style={{ fontSize: 17 }}>{title}</b>
-            <span style={{ fontSize: 13, opacity: 0.85 }}>{sub}</span>
+          <div className="stack" style={{ ["--gap" as string]: "3px", minWidth: 0 }}>
+            <b style={{ fontSize: height < 150 ? 14 : 17, lineHeight: 1.3, ...(height < 150 ? { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } : {}) }}>{title}</b>
+            <span style={{ fontSize: height < 150 ? 11 : 13, opacity: 0.85, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{sub}</span>
           </div>
-          <span className="pc-arrow"><Icon name="right" size={18} color="var(--d)" stroke={2.4} /></span>
+          <span className="pc-arrow" style={height < 150 ? { width: 30, height: 30 } : undefined}><Icon name="right" size={16} color="var(--d)" stroke={2.4} /></span>
         </div>
       </div>
     </Link>
   );
 }
 
-export function Stat({ icon, value, label }: { icon: string; value: string | number; label: string }) {
+export function Stat({ icon, value, label, compact }: { icon: string; value: string | number; label: string; compact?: boolean }) {
   return (
-    <div className="card" style={{ padding: 18, display: "flex", alignItems: "center", gap: 14 }}>
-      <Icon3D name={icon} size={42} />
+    <div className="card" style={{ padding: compact ? 12 : 18, display: "flex", alignItems: "center", gap: compact ? 8 : 14 }}>
+      <Icon3D name={icon} size={compact ? 30 : 42} />
       <div className="stack" style={{ ["--gap" as string]: "2px" }}>
-        <span style={{ fontSize: 24, fontWeight: 800, letterSpacing: "-0.5px" }}>{value}</span>
+        <span style={{ fontSize: compact ? 19 : 24, fontWeight: 800, letterSpacing: "-0.5px" }}>{value}</span>
         <span className="small muted">{label}</span>
       </div>
     </div>
   );
 }
 
-export function PageHeader({ title, sub, actions, back }: { title: string; sub?: string; actions?: ReactNode; back?: { href: string; label: string } }) {
+export function PageHeader({ title, sub, actions, back, mobileRight, mobileTitle }: {
+  title: string; sub?: string; actions?: ReactNode; back?: { href: string; label: string }; mobileRight?: ReactNode; mobileTitle?: string;
+}) {
   return (
-    <div className="stack" style={{ ["--gap" as string]: "10px" }}>
-      {back && (
-        <Link href={back.href} style={{ fontSize: 14, fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}>
-          <Icon name="back" size={16} /> {back.label}
-        </Link>
-      )}
-      <div className="row between" style={{ alignItems: "flex-end" }}>
-        <div className="stack" style={{ ["--gap" as string]: "6px" }}>
-          <h1 className="h-page">{title}</h1>
-          {sub && <p className="muted" style={{ fontSize: 15 }}>{sub}</p>}
+    <>
+      <div className="stack desk-only" style={{ ["--gap" as string]: "10px" }}>
+        {back && (
+          <Link href={back.href} style={{ fontSize: 14, fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}>
+            <Icon name="back" size={16} /> {back.label}
+          </Link>
+        )}
+        <div className="row between" style={{ alignItems: "flex-end" }}>
+          <div className="stack" style={{ ["--gap" as string]: "6px" }}>
+            <h1 className="h-page">{title}</h1>
+            {sub && <p className="muted" style={{ fontSize: 15 }}>{sub}</p>}
+          </div>
+          {actions && <div className="row">{actions}</div>}
         </div>
-        {actions && <div className="row">{actions}</div>}
       </div>
-    </div>
+      {back ? (
+        <div className="mobile-flex mob-head">
+          <Link href={back.href} className="iconbtn" aria-label={`${back.label}(으)로 돌아가기`}><Icon name="back" size={20} /></Link>
+          <h1 className="mh-title">{mobileTitle ?? title}</h1>
+          <span style={{ minWidth: 44, display: "flex", justifyContent: "flex-end" }}>{mobileRight}</span>
+        </div>
+      ) : (
+        <div className="mobile-flex mob-head">
+          <div className="stack" style={{ ["--gap" as string]: "4px" }}>
+            <h1 className="h-page" style={{ fontSize: 24 }}>{mobileTitle ?? title}</h1>
+            {sub && <span className="small muted">{sub}</span>}
+          </div>
+          <span className="row" style={{ ["--gap" as string]: "8px", flexWrap: "nowrap" }}>{mobileRight}</span>
+        </div>
+      )}
+    </>
+  );
+}
+
+export function MobileIconLink({ href, icon, label, dot }: { href: string; icon: string; label: string; dot?: boolean }) {
+  return (
+    <Link href={href} className="iconbtn" aria-label={label}>
+      <Icon name={icon} size={20} />
+      {dot && <span className="dot" />}
+    </Link>
   );
 }
 

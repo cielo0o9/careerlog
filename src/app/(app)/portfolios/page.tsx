@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useStore } from "@/lib/store";
-import { Icon, Icon3D, PageHeader, dateKo } from "@/components/ui";
+import { Icon, Icon3D, MobileIconLink, PageHeader, dateKo } from "@/components/ui";
 
 export default function PortfoliosPage() {
   const { data } = useStore();
   return (
     <>
-      <PageHeader title="내 포트폴리오" sub={`만든 포트폴리오 ${data.portfolios.length}개 · 남은 이용권 ${data.credits}건`}
+      <PageHeader title="내 포트폴리오" mobileRight={<MobileIconLink href="/match" icon="plus" label="새 포트폴리오" />} sub={`만든 포트폴리오 ${data.portfolios.length}개 · 남은 이용권 ${data.credits}건`}
         actions={<Link href="/match" className="btn btn-primary sm"><Icon name="plus" size={16} color="#fff" />새 포트폴리오</Link>} />
       <div className="grid" style={{ ["--min" as string]: "260px", ["--gap" as string]: "20px" }}>
         <Link href="/match" style={{ textDecoration: "none", border: "2px dashed #C7C9F5", background: "#FAFAFF", borderRadius: 22, minHeight: 240, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, color: "var(--p)" }}>

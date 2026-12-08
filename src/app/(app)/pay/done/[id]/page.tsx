@@ -40,7 +40,7 @@ export default function PayDonePage() {
           <button className="btn btn-light sm" onClick={() => { navigator.clipboard?.writeText(link); setCopied(true); }}>
             <Icon name={copied ? "check" : "link"} size={16} />{copied ? "복사됨" : "링크 복사"}
           </button>
-          <Link href={`/portfolios/${id}`} className="btn btn-secondary sm"><Icon name="share" size={16} />PDF 받기</Link>
+          <Link href={`/share/${id}`} className="btn btn-secondary sm"><Icon name="share" size={16} />PDF·공유</Link>
         </div>
         <span className="small muted">공개 링크 페이지는 Supabase 연결 후 다른 사람도 볼 수 있게 돼요.</span>
       </section>

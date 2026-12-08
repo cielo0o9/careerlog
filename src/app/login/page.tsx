@@ -23,7 +23,7 @@ export default function LoginPage() {
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexWrap: "wrap", background: "#fff" }}>
-      <div style={{ flex: "1 1 480px", minHeight: 360, position: "relative", overflow: "hidden" }}>
+      <div className="desk-only" style={{ flex: "1 1 480px", minHeight: 360, position: "relative", overflow: "hidden" }}>
         <img src="/photos/onboard.jpg" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(160deg, rgba(49,40,180,.25), rgba(20,16,80,.85))" }} />
         <div className="row" style={{ position: "absolute", left: 40, top: 48, background: "#fff", borderRadius: 16, padding: "8px 14px 8px 8px", fontWeight: 800, fontSize: 14, boxShadow: "0 16px 30px -14px rgba(10,8,60,.5)", flexWrap: "nowrap" }}>
@@ -38,6 +38,7 @@ export default function LoginPage() {
         <div className="stack" style={{ width: "100%", maxWidth: 400, ["--gap" as string]: "12px" }}>
           <Mark size={40} />
           <h2 style={{ fontSize: 28, fontWeight: 800, marginTop: 8 }}>커리로그 시작하기</h2>
+          <Link href="/welcome" className="small mobile-block" style={{ fontWeight: 700, textDecoration: "none" }}>처음이세요? 커리로그 소개 보기</Link>
           <p className="muted" style={{ marginBottom: 8 }}>경력 기록부터 맞춤 포트폴리오까지 한 곳에서</p>
           <button className="btn btn-kakao block" onClick={login}>카카오로 계속하기</button>
           <button className="btn btn-secondary block" onClick={login}>Google로 계속하기</button>

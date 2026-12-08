@@ -27,7 +27,7 @@ function DetailInner() {
 
   return (
     <>
-      <PageHeader title="기록 상세" back={{ href: "/records", label: "기록 보관함" }}
+      <PageHeader title="기록 상세" back={{ href: "/records", label: "기록 보관함" }} mobileRight={<button style={{ border: 0, background: "none", color: "var(--p)", fontWeight: 800, fontSize: 15, cursor: "pointer" }} onClick={() => { upsertRecord(r); setSaved(true); }}>저장</button>}
         actions={<>
           <button className="btn btn-secondary sm" onClick={() => { if (confirm("이 기록을 삭제할까요?")) { deleteRecord(r.id); router.push("/records"); } }}><Icon name="trash" size={16} />삭제</button>
           <button className="btn btn-primary sm" onClick={() => { upsertRecord(r); setSaved(true); }}>저장</button>
