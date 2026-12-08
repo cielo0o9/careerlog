@@ -40,3 +40,8 @@
 - PDF: 지금은 `window.print()` + 인쇄 CSS. 필요하면 서버 PDF 생성으로 교체
 - 템플릿 3종(케이스 스터디·심플·원페이지) 디자인 분리
 - 주간 기록 알림(이메일), 민감 정보 자동 가림
+
+## 미리보기 (Claude 안에서 보기)
+- `npm run preview:build` → `preview/out` (index.html, app.js, photos/)
+- 앱 화면 코드를 그대로 묶고, next/link·next/navigation 은 `preview/shims` 로 바꿔 끼움. /api 요청은 브라우저 안에서 샘플 응답
+- 미리보기 창에서는 PDF 저장·파일 내려받기가 막혀 있어 안내 문구로 대신함
