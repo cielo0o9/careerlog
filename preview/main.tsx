@@ -148,4 +148,65 @@ function PreviewApp() {
   );
 }
 
-createRoot(document.getElementById("root")!).render(<PreviewApp />);
+/* ---- 바깥 화면: 웹/앱 전환 ----
+ * 같은 index.html 을 iframe 으로 열어(#inner) 폭을 고정하면, 앱의 반응형(900px 기준)이 그 폭대로 동작해요.
+ * 두 화면은 같은 저장소를 써서 기록이 이어지고, 보던 화면도 그대로 따라가요. */
+const SIZES = { web: { w: 1440, h: 900 }, app: { w: 390, h: 844 } };
+type Mode = keyof typeof SIZES;
+
+function Viewer() {
+  const [mode, setMode] = useState<Mode>(() => {
+    try { const m = localStorage.getItem("careerlog:preview:mode"); if (m === "web" || m === "app") return m; } catch {}
+    return window.innerWidth < 700 ? "app" : "web";
+  });
+  const [box, setBox] = useState({ w: window.innerWidth, h: window.innerHeight - 56 });
+  useEffect(() => {
+    const on = () => setBox({ w: window.innerWidth, h: window.innerHeight - 56 });
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
+  useEffect(() => { try { localStorage.setItem("careerlog:preview:mode", mode); } catch {} }, [mode]);
+
+  const narrow = box.w < 600;
+  const size = SIZES[mode];
+  // 앱 화면은 휴대폰 틀에, 웹 화면은 넓은 화면을 줄여서 보여줘요. 작은 화면에서 앱은 틀 없이 꽉 차게
+  const bare = mode === "app" && narrow;
+  const pad = bare ? 0 : 24;
+  const frameW = bare ? box.w : size.w;
+  const frameH = bare ? box.h : size.h;
+  const scale = bare ? 1 : Math.min(1, (box.w - pad * 2) / (frameW + (mode === "app" ? 24 : 0)), (box.h - pad * 2) / (frameH + (mode === "app" ? 24 : 0)));
+
+  return (
+    <div style={{ height: "100vh", display: "flex", flexDirection: "column", background: "#E9EBF2" }}>
+      <div style={{ height: 56, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "0 16px", background: "#fff", borderBottom: "1px solid var(--line)" }}>
+        <b style={{ fontSize: 14, whiteSpace: "nowrap" }}>{narrow ? "미리보기" : "핏폴리오 미리보기"}</b>
+        <div role="tablist" aria-label="보기 방식" style={{ display: "flex", background: "var(--surface-2)", borderRadius: 10, padding: 3, gap: 2 }}>
+          {([["web", "웹 화면"], ["app", "앱 화면"]] as [Mode, string][]).map(([m, label]) => (
+            <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)}
+              style={{ height: 34, padding: "0 14px", border: 0, borderRadius: 8, cursor: "pointer", fontSize: 13, fontWeight: 600,
+                background: mode === m ? "#fff" : "transparent", color: mode === m ? "var(--d)" : "var(--text-3)", boxShadow: mode === m ? "0 1px 3px rgba(30,27,75,.12)" : "none" }}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <span className="t-cap muted" style={{ whiteSpace: "nowrap", minWidth: narrow ? 0 : 120, textAlign: "right" }}>{narrow ? "" : `${size.w} × ${size.h}`}</span>
+      </div>
+      <div style={{ flex: 1, minHeight: 0, display: "flex", alignItems: bare ? "stretch" : "center", justifyContent: "center", overflow: "hidden" }}>
+        <div style={{ width: (frameW + (bare || mode === "web" ? 0 : 24)) * scale, height: (frameH + (bare || mode === "web" ? 0 : 24)) * scale, flexShrink: 0 }}>
+          <div style={{
+            width: frameW + (bare || mode === "web" ? 0 : 24), height: frameH + (bare || mode === "web" ? 0 : 24), transform: `scale(${scale})`, transformOrigin: "0 0",
+            ...(bare ? {} : mode === "app"
+              ? { background: "#111", borderRadius: 54, padding: 12, boxShadow: "0 30px 60px -20px rgba(30,27,75,.45)" }
+              : { borderRadius: 10, overflow: "hidden", boxShadow: "0 24px 50px -20px rgba(30,27,75,.35)" }),
+          }}>
+            <iframe key={mode} title={mode === "web" ? "웹 화면" : "앱 화면"} src="index.html#inner"
+              style={{ width: frameW, height: frameH, border: 0, display: "block", background: "#F5F6FA", borderRadius: bare ? 0 : mode === "app" ? 42 : 0 }} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const inner = location.hash === "#inner";
+createRoot(document.getElementById("root")!).render(inner ? <PreviewApp /> : <Viewer />);
