@@ -24,7 +24,7 @@ export default function TermsPage() {
   const list = tab === "terms" ? TERMS : PRIVACY;
   return (
     <AuthShell>
-      <Link href="/login" className="small" style={{ fontWeight: 700, textDecoration: "none" }}>← 돌아가기</Link>
+      <Link href="/login" className="small" style={{ fontWeight: 600, textDecoration: "none" }}>← 돌아가기</Link>
       <div className="stack" style={{ ["--gap" as string]: "6px" }}>
         <h1 className="h-page">약관 및 정책</h1>
         <span className="small muted">시행일 [시행일 확정 필요] · 초안</span>
@@ -36,8 +36,8 @@ export default function TermsPage() {
       <section className="card divided" style={{ padding: "6px 28px" }}>
         {list.map(([t, s]) => (
           <div key={t} className="stack" style={{ padding: "18px 0", ["--gap" as string]: "6px" }}>
-            <h2 style={{ fontSize: 17, fontWeight: 800 }}>{t}</h2>
-            <p style={{ fontSize: 15, lineHeight: 1.75, color: "#4B5563" }}>{s}</p>
+            <h2 style={{ fontSize: 15, fontWeight: 700 }}>{t}</h2>
+            <p style={{ fontSize: 14, lineHeight: 1.75, color: "#4B5563" }}>{s}</p>
           </div>
         ))}
       </section>

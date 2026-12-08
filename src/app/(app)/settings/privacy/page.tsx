@@ -25,7 +25,7 @@ export default function PrivacyPage() {
       <PageHeader title="개인정보 및 보안" back={{ href: "/profile", label: "내 정보" }} />
       <div className="row" style={{ background: "linear-gradient(150deg,#5B52F0,#3F37C9)", color: "#fff", borderRadius: 22, padding: 20, flexWrap: "nowrap" }}>
         <Icon3D name="lock" size={52} />
-        <span className="stack" style={{ ["--gap" as string]: "6px" }}><b style={{ fontSize: 17 }}>내 기록은 나만 봐요</b><span className="small" style={{ opacity: 0.88, lineHeight: 1.55 }}>AI 학습에 쓰지 않고, 언제든 내보내거나 삭제할 수 있어요.</span></span>
+        <span className="stack" style={{ ["--gap" as string]: "6px" }}><b style={{ fontSize: 15 }}>내 기록은 나만 봐요</b><span className="small" style={{ opacity: 0.88, lineHeight: 1.55 }}>AI 학습에 쓰지 않고, 언제든 내보내거나 삭제할 수 있어요.</span></span>
       </div>
       <section className="card divided" style={{ padding: "4px 18px" }}>
         <Row icon="spark" title="민감 정보 자동 가림" sub="회사 기밀 수치와 고객사명을 가려요" right={<Soon />} />

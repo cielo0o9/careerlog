@@ -26,19 +26,19 @@ export default function LoginPage() {
       <div className="desk-only" style={{ flex: "1 1 480px", minHeight: 360, position: "relative", overflow: "hidden" }}>
         <img src="/photos/onboard.jpg" alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(160deg, rgba(49,40,180,.25), rgba(20,16,80,.85))" }} />
-        <div className="row" style={{ position: "absolute", left: 40, top: 48, background: "#fff", borderRadius: 16, padding: "8px 14px 8px 8px", fontWeight: 800, fontSize: 14, boxShadow: "0 16px 30px -14px rgba(10,8,60,.5)", flexWrap: "nowrap" }}>
+        <div className="row" style={{ position: "absolute", left: 40, top: 48, background: "#fff", borderRadius: 16, padding: "8px 14px 8px 8px", fontWeight: 700, fontSize: 13, boxShadow: "0 16px 30px -14px rgba(10,8,60,.5)", flexWrap: "nowrap" }}>
           <Icon3D name="spark" size={30} />문제 · 행동 · 성과
         </div>
         <div className="stack" style={{ position: "absolute", left: 40, right: 40, bottom: 48, color: "#fff", ["--gap" as string]: "12px" }}>
-          <h1 style={{ fontSize: "clamp(28px, 3.4vw, 42px)", fontWeight: 800, lineHeight: 1.25, letterSpacing: -1 }}>기록만 하세요.<br />포트폴리오는 커리로그가.</h1>
+          <h1 style={{ fontSize: "clamp(28px, 3.4vw, 42px)", fontWeight: 700, lineHeight: 1.25, letterSpacing: -1 }}>기록만 하세요.<br />포트폴리오는 커리로그가.</h1>
           <p style={{ opacity: 0.88 }}>AI 질문에 답하면 경력이 정리되고, 공고 하나면 맞춤 포트폴리오가 완성돼요.</p>
         </div>
       </div>
       <div style={{ flex: "1 1 420px", display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 20px" }}>
         <div className="stack" style={{ width: "100%", maxWidth: 400, ["--gap" as string]: "12px" }}>
           <Mark size={40} />
-          <h2 style={{ fontSize: 28, fontWeight: 800, marginTop: 8 }}>커리로그 시작하기</h2>
-          <Link href="/welcome" className="small mobile-block" style={{ fontWeight: 700, textDecoration: "none" }}>처음이세요? 커리로그 소개 보기</Link>
+          <h2 style={{ fontSize: 22, fontWeight: 700, marginTop: 8 }}>커리로그 시작하기</h2>
+          <Link href="/welcome" className="small mobile-block" style={{ fontWeight: 600, textDecoration: "none" }}>처음이세요? 커리로그 소개 보기</Link>
           <p className="muted" style={{ marginBottom: 8 }}>경력 기록부터 맞춤 포트폴리오까지 한 곳에서</p>
           <button className="btn btn-kakao block" onClick={login}>카카오로 계속하기</button>
           <button className="btn btn-secondary block" onClick={login}>Google로 계속하기</button>
@@ -48,7 +48,7 @@ export default function LoginPage() {
           <form className="stack" style={{ ["--gap" as string]: "12px" }} onSubmit={(e) => { e.preventDefault(); login(); }}>
             <Field label="이메일" type="email" value={email} onChange={setEmail} placeholder="you@example.com" />
             <Field label="비밀번호" type="password" value={pw} onChange={setPw} placeholder="8자 이상" />
-            <div className="row" style={{ justifyContent: "flex-end" }}><Link href="/login/password" className="small" style={{ fontWeight: 700, textDecoration: "none" }}>비밀번호 찾기</Link></div>
+            <div className="row" style={{ justifyContent: "flex-end" }}><Link href="/login/password" className="small" style={{ fontWeight: 600, textDecoration: "none" }}>비밀번호 찾기</Link></div>
             <button className="btn btn-primary block" type="submit">계속하기</button>
           </form>
           <div className="notice info small" style={{ justifyContent: "center" }}><Icon name="lock" size={16} />입력한 경력은 AI 학습에 쓰지 않아요</div>

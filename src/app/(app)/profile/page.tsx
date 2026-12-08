@@ -37,29 +37,29 @@ export default function ProfilePage() {
         </div>
         <div className="stack center" style={{ alignItems: "center", ["--gap" as string]: "8px" }}>
           <span style={{ borderRadius: "50%", border: "3px solid rgba(255,255,255,.85)", display: "inline-flex" }}><Avatar name={profile.name} size={78} /></span>
-          <Link href="/settings/profile" style={{ color: "#fff", textDecoration: "none", fontSize: 18, fontWeight: 800, display: "inline-flex", alignItems: "center", gap: 2 }}>{profile.name} 님<Icon name="right" size={18} color="#fff" stroke={2.4} /></Link>
-          <span style={{ fontSize: 13, opacity: 0.8 }}>{profile.title} · {profile.years}</span>
+          <Link href="/settings/profile" style={{ color: "#fff", textDecoration: "none", fontSize: 16, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 2 }}>{profile.name} 님<Icon name="right" size={18} color="#fff" stroke={2.4} /></Link>
+          <span style={{ fontSize: 12, opacity: 0.8 }}>{profile.title} · {profile.years}</span>
         </div>
       </div>
       <div className="stack" style={{ padding: "0 18px", marginTop: -44, ["--gap" as string]: "12px" }}>
         <div className="card row" style={{ padding: "16px 8px", flexWrap: "nowrap", ["--gap" as string]: "0px", boxShadow: "0 16px 30px -20px rgba(30,27,75,.5)" }}>
           {([[data.records.length, "기록"], [data.portfolios.length, "포트폴리오"], [`${data.credits}건`, "남은 이용권"]] as [string | number, string][]).map(([n, t], i) => (
             <div key={t} className="grow stack center" style={{ alignItems: "center", ["--gap" as string]: "4px", borderLeft: i ? "1px solid #F1F2F6" : "none" }}>
-              <b style={{ fontSize: 20, color: i === 2 ? "var(--p)" : undefined }}>{n}</b><span className="small muted">{t}</span>
+              <b style={{ fontSize: 17, color: i === 2 ? "var(--p)" : undefined }}>{n}</b><span className="small muted">{t}</span>
             </div>
           ))}
         </div>
         <div className="card row" style={{ position: "relative", padding: "20px 8px 14px", flexWrap: "nowrap", marginTop: 8, ["--gap" as string]: "0px" }}>
-          <span style={{ position: "absolute", left: 14, top: -12, background: "var(--d)", color: "#fff", borderRadius: 999, padding: "4px 10px", fontSize: 11, fontWeight: 700 }}>쌓인 기록으로 리포트를 만들 수 있어요</span>
+          <span style={{ position: "absolute", left: 14, top: -12, background: "var(--d)", color: "#fff", borderRadius: 999, padding: "4px 10px", fontSize: 11, fontWeight: 600 }}>쌓인 기록으로 리포트를 만들 수 있어요</span>
           {([["clip", "인사평가 자료", "/reports"], ["coin", "연봉협상 리포트", "/reports?tab=salary"], ["bookmark", "분석한 공고", "/jobs"]] as [string, string, string][]).map(([ic, t, href]) => (
-            <Link key={t} href={href} className="grow stack center" style={{ alignItems: "center", ["--gap" as string]: "8px", textDecoration: "none", color: "var(--d)", fontSize: 13, fontWeight: 700 }}><Icon3D name={ic} size={40} />{t}</Link>
+            <Link key={t} href={href} className="grow stack center" style={{ alignItems: "center", ["--gap" as string]: "8px", textDecoration: "none", color: "var(--d)", fontSize: 12, fontWeight: 600 }}><Icon3D name={ic} size={40} />{t}</Link>
           ))}
         </div>
         {MOBILE_MENUS.map((group, gi) => (
           <div key={gi} className="card divided" style={{ padding: "4px 18px" }}>
             {group.map(([ic, t, href]) => (
               <Link key={t} href={href} className="row" style={{ textDecoration: "none", color: "var(--d)", padding: "12px 0", flexWrap: "nowrap" }}>
-                <Icon3D name={ic} size={30} /><span className="grow" style={{ fontSize: 15, fontWeight: 600 }}>{t}</span><Icon name="right" size={18} color="#C4C7D4" />
+                <Icon3D name={ic} size={30} /><span className="grow" style={{ fontSize: 14, fontWeight: 600 }}>{t}</span><Icon name="right" size={18} color="#C4C7D4" />
               </Link>
             ))}
           </div>
@@ -74,7 +74,7 @@ export default function ProfilePage() {
       <div style={{ borderRadius: 24, background: "radial-gradient(70% 120% at 90% 0%, #8B83FF 0%, transparent 60%), linear-gradient(150deg,#5B52F0,#3F37C9)", color: "#fff", padding: 28 }} className="row">
         <span style={{ borderRadius: "50%", border: "4px solid rgba(255,255,255,.85)", display: "inline-flex" }}><Avatar name={profile.name} size={84} /></span>
         <div className="grow stack" style={{ ["--gap" as string]: "6px", minWidth: 200 }}>
-          <b style={{ fontSize: 24 }}>{profile.name}</b>
+          <b style={{ fontSize: 20 }}>{profile.name}</b>
           <span style={{ opacity: 0.85 }}>{profile.title} · {profile.years} · {profile.status}</span>
         </div>
         <Link href="/settings/profile" className="btn sm" style={{ background: "rgba(255,255,255,.16)", color: "#fff" }}><Icon name="pen" size={16} color="#fff" />프로필 수정</Link>

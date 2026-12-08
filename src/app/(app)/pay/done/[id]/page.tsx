@@ -36,7 +36,7 @@ export default function PayDonePage() {
       <section className="card stack">
         <h2 className="h-sec">공유 링크</h2>
         <div className="row" style={{ ["--gap" as string]: "10px" }}>
-          <span className="grow" style={{ height: 48, borderRadius: 12, background: "#F5F6FA", display: "flex", alignItems: "center", padding: "0 14px", fontSize: 14, overflow: "hidden", whiteSpace: "nowrap", minWidth: 200 }}>{link}</span>
+          <span className="grow" style={{ height: 48, borderRadius: 12, background: "#F5F6FA", display: "flex", alignItems: "center", padding: "0 14px", fontSize: 13, overflow: "hidden", whiteSpace: "nowrap", minWidth: 200 }}>{link}</span>
           <button className="btn btn-light sm" onClick={() => { navigator.clipboard?.writeText(link); setCopied(true); }}>
             <Icon name={copied ? "check" : "link"} size={16} />{copied ? "복사됨" : "링크 복사"}
           </button>

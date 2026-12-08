@@ -62,13 +62,13 @@ export default function ImportPage() {
           {state === "loading" && (
             <div className="stack small" style={{ ["--gap" as string]: "6px", alignItems: "flex-start" }}>
               {["파일 읽기", "경험 찾기", "문제·행동·성과로 정리"].map((t, i) => (
-                <span key={t} className="row" style={{ ["--gap" as string]: "8px", color: i < steps ? "#059669" : "var(--muted)", fontWeight: 700 }}>
+                <span key={t} className="row" style={{ ["--gap" as string]: "8px", color: i < steps ? "#059669" : "var(--muted)", fontWeight: 600 }}>
                   <Icon name="check" size={14} color={i < steps ? "#059669" : "#D1D5DB"} stroke={3} />{t}
                 </span>
               ))}
             </div>
           )}
-          {state === "error" && <span className="small" style={{ color: "var(--red)", fontWeight: 700 }}>파일을 읽지 못했어요. PDF로 다시 올리거나 AI 질문으로 시작해 주세요.</span>}
+          {state === "error" && <span className="small" style={{ color: "var(--red)", fontWeight: 600 }}>파일을 읽지 못했어요. PDF로 다시 올리거나 AI 질문으로 시작해 주세요.</span>}
         </label>
       )}
       <div className="row between">

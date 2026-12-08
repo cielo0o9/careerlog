@@ -94,7 +94,7 @@ export default function MatchPage() {
         <span style={{ alignSelf: long ? "flex-start" : "center", paddingTop: long ? 10 : 0 }}><Icon name="link" size={20} color="var(--text-3)" /></span>
         <textarea aria-label="채용공고 링크 또는 본문" value={input} onChange={(e) => setInput(e.target.value)} rows={long ? 5 : 1}
           placeholder="채용공고 링크나 본문을 붙여넣으세요"
-          style={{ flex: 1, border: 0, outline: "none", resize: "none", fontSize: 15, lineHeight: "24px", padding: "8px 0", background: "transparent", color: "var(--text)", minWidth: 0, ...(long ? {} : { height: 24, padding: 0, margin: "8px 0", overflow: "hidden" }) }} />
+          style={{ flex: 1, border: 0, outline: "none", resize: "none", fontSize: 14, lineHeight: "24px", padding: "8px 0", background: "transparent", color: "var(--text)", minWidth: 0, ...(long ? {} : { height: 24, padding: 0, margin: "8px 0", overflow: "hidden" }) }} />
         <button type="submit" className="btn sm pill btn-primary" disabled={!canGo} style={{ flexShrink: 0, boxShadow: "none" }}>
           {state === "loading" ? <span className="spin" /> : "분석"}
         </button>
@@ -112,7 +112,7 @@ export default function MatchPage() {
               <div key={h.t} className="row nowrap" style={{ ["--gap" as string]: "14px" }}>
                 <span style={{ width: 48, height: 48, borderRadius: 14, background: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Icon3D name={h.icon} size={32} /></span>
                 <span className="stack grow" style={{ ["--gap" as string]: "0px" }}>
-                  <b style={{ fontSize: 15 }}><span style={{ color: "var(--p)", marginRight: 6 }}>{i + 1}</span>{h.t}</b>
+                  <b style={{ fontSize: 14 }}><span style={{ color: "var(--p)", marginRight: 6 }}>{i + 1}</span>{h.t}</b>
                   <span className="t-sm muted">{h.s}</span>
                 </span>
               </div>
@@ -124,7 +124,7 @@ export default function MatchPage() {
               <div className="divided" style={{ marginTop: 6 }}>
                 {data.jobs.slice(0, 3).map((j) => (
                   <Link key={j.id} href="/jobs" className="list-row tap">
-                    <span className="thumb" style={{ width: 44, height: 44, borderRadius: 12, fontWeight: 800, color: "var(--p)", background: "var(--p-soft)" }}>{(j.company || j.position).slice(0, 1)}</span>
+                    <span className="thumb" style={{ width: 44, height: 44, borderRadius: 12, fontWeight: 700, color: "var(--p)", background: "var(--p-soft)" }}>{(j.company || j.position).slice(0, 1)}</span>
                     <span className="lr-body"><span className="lr-title ellipsis">{j.position}</span><span className="lr-sub">{j.company || "회사명 미확인"} · {dateKo(j.createdAt)}</span></span>
                     <Icon name="right" size={16} color="#C4C7D4" />
                   </Link>
@@ -141,7 +141,7 @@ export default function MatchPage() {
           <b className="t-lead">{STAGES[stage]}</b>
           <div className="stack" style={{ ["--gap" as string]: "10px", width: "100%", maxWidth: 280 }}>
             {STAGES.map((s, i) => (
-              <div key={s} className="row nowrap" style={{ ["--gap" as string]: "10px", fontSize: 14, color: i <= stage ? "var(--text)" : "var(--text-3)", transition: "color .3s" }}>
+              <div key={s} className="row nowrap" style={{ ["--gap" as string]: "10px", fontSize: 13, color: i <= stage ? "var(--text)" : "var(--text-3)", transition: "color .3s" }}>
                 <Check on={i < stage} />{s}
               </div>
             ))}
@@ -157,7 +157,7 @@ export default function MatchPage() {
                 <img src="/photos/office.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
               </div>
               <div className="row nowrap" style={{ padding: "0 18px 18px", ["--gap" as string]: "12px", alignItems: "flex-end", marginTop: -28, position: "relative" }}>
-                <span style={{ width: 56, height: 56, borderRadius: 16, background: "#fff", boxShadow: "var(--sh-1)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 20, color: "var(--p)", flexShrink: 0 }}>
+                <span style={{ width: 56, height: 56, borderRadius: 16, background: "#fff", boxShadow: "var(--sh-1)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 17, color: "var(--p)", flexShrink: 0 }}>
                   {(job.company || job.position).slice(0, 1)}
                 </span>
                 <div className="grow stack" style={{ ["--gap" as string]: "2px", paddingBottom: 2 }}>

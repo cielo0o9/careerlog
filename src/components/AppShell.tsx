@@ -27,7 +27,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <nav aria-label="주요 메뉴" className="stack" style={{ ["--gap" as string]: "4px" }}>
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className={`nav-item ${isOn(n.match) ? "on" : ""}`}>
-              <Icon name={n.icon} size={20} color={isOn(n.match) ? "var(--p)" : "#9CA3AF"} />
+              <Icon name={n.icon} size={19} color={isOn(n.match) ? "var(--d)" : "#A3A7B7"} />
               {n.label === "공고" ? "공고 매칭" : n.label}
             </Link>
           ))}
@@ -48,7 +48,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
               <Icon name="bell" size={20} />
               {unread && <span className="dot" />}
             </Link>
-            <Link href="/profile" className="row desk-only" style={{ ["--gap" as string]: "10px", textDecoration: "none", color: "var(--d)", fontWeight: 700, fontSize: 14 }}>
+            <Link href="/profile" className="row desk-only" style={{ ["--gap" as string]: "10px", textDecoration: "none", color: "var(--d)", fontWeight: 600, fontSize: 13 }}>
               <Avatar name={data.profile.name} />{data.profile.name}
             </Link>
           </div>
@@ -59,7 +59,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <nav className="bottomnav no-print" aria-label="하단 메뉴">
         {NAV.map((n) => (
           <Link key={n.href} href={n.href} className={isOn(n.match) ? "on" : ""}>
-            <Icon name={n.icon} size={24} color={isOn(n.match) ? "var(--p)" : "#9CA3AF"} />
+            <Icon name={n.icon} size={22} color={isOn(n.match) ? "var(--d)" : "#A3A7B7"} stroke={isOn(n.match) ? 2.1 : 1.8} />
             {n.label}
           </Link>
         ))}

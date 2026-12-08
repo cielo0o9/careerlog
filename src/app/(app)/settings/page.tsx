@@ -30,7 +30,7 @@ export default function SettingsPage() {
   const Row = ({ icon, title, sub, right }: { icon: string; title: string; sub: string; right: React.ReactNode }) => (
     <div className="row" style={{ padding: "12px 0", flexWrap: "nowrap" }}>
       <Icon3D name={icon} size={34} />
-      <span className="grow stack" style={{ ["--gap" as string]: "2px" }}><b style={{ fontWeight: 700 }}>{title}</b><span className="small muted">{sub}</span></span>
+      <span className="grow stack" style={{ ["--gap" as string]: "2px" }}><b style={{ fontWeight: 600 }}>{title}</b><span className="small muted">{sub}</span></span>
       {right}
     </div>
   );
@@ -52,7 +52,7 @@ export default function SettingsPage() {
         <div className="row" style={{ ["--gap" as string]: "8px" }}>{YEARS.map((r) => <Chip small key={r} on={pf.years === r} onClick={() => setPf({ ...pf, years: r })}>{r}</Chip>)}</div>
         <div className="row">
           <button className="btn btn-primary sm" onClick={() => { update((d) => ({ ...d, profile: pf })); setSaved(true); }}>변경 저장</button>
-          {saved && <span className="small" style={{ color: "#059669", fontWeight: 700 }}>저장했어요</span>}
+          {saved && <span className="small" style={{ color: "#059669", fontWeight: 600 }}>저장했어요</span>}
         </div>
       </section>
 
@@ -68,7 +68,7 @@ export default function SettingsPage() {
         <h2 className="h-sec" style={{ paddingBottom: 10 }}>결제 내역 · 남은 이용권 {data.credits}건</h2>
         {data.payments.length === 0 ? <p className="small muted" style={{ padding: "12px 0" }}>결제 내역이 없어요.</p> :
           data.payments.map((p) => (
-            <div key={p.id} className="row" style={{ padding: "12px 0", fontSize: 14 }}>
+            <div key={p.id} className="row" style={{ padding: "12px 0", fontSize: 13 }}>
               <b className="grow">{p.title}</b><span className="muted">{dateKo(p.createdAt)}</span><span className="muted">{p.method}</span><b>{won(p.amount)}</b>
             </div>
           ))}

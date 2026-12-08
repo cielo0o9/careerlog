@@ -9,7 +9,7 @@ import { Avatar, Chip, Empty, Icon, Icon3D, PageHeader, SecHead, Soon, won } fro
 import { PRICES } from "@/lib/types";
 
 const TEMPLATES: Portfolio["template"][] = ["케이스 스터디", "심플", "원페이지"];
-const TILE = ["#E0E7FF", "#CFFAFE", "#FEF3C7"];
+const TILE = ["#F0F1FF", "#EAF8FB", "#FDF6E7"];
 
 type DocProps = { p: Portfolio; recs: CareerRecord[]; profile: Profile; set: (patch: Partial<Portfolio>) => void };
 
@@ -23,7 +23,7 @@ function Editable({ value, onSave, style, as = "div" }: { value: string; onSave:
 
 function Par({ r }: { r: CareerRecord }) {
   return (
-    <div className="stack" style={{ ["--gap" as string]: "4px", fontSize: 14, lineHeight: 1.65 }}>
+    <div className="stack" style={{ ["--gap" as string]: "4px", fontSize: 13, lineHeight: 1.65 }}>
       {([["문제", r.problem], ["행동", r.action], ["성과", r.result]] as const).map(([k, v]) => v && (
         <div key={k} className="row nowrap" style={{ alignItems: "flex-start", ["--gap" as string]: "10px" }}>
           <b style={{ color: "var(--p)", flexShrink: 0, width: 26 }}>{k}</b><span className="sub">{v}</span>
@@ -45,12 +45,12 @@ function CaseStudy({ p, recs, profile, set }: DocProps) {
           <Avatar name={profile.name} size={64} />
         </div>
         <div className="stack" style={{ ["--gap" as string]: "2px", marginTop: -8 }}>
-          <b style={{ fontSize: 22, letterSpacing: "-0.03em" }}>{profile.name}</b>
+          <b style={{ fontSize: 18, letterSpacing: "-0.03em" }}>{profile.name}</b>
           <span className="t-sm muted">{profile.title} · {profile.years}</span>
         </div>
         <div className="stack" style={{ ["--gap" as string]: "6px" }}>
-          <Editable value={p.headline} onSave={(v) => set({ headline: v })} style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.45 }} />
-          <Editable as="p" value={p.summary} onSave={(v) => set({ summary: v })} style={{ fontSize: 14, lineHeight: 1.75, color: "var(--text-2)" }} />
+          <Editable value={p.headline} onSave={(v) => set({ headline: v })} style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.45 }} />
+          <Editable as="p" value={p.summary} onSave={(v) => set({ summary: v })} style={{ fontSize: 13, lineHeight: 1.75, color: "var(--text-2)" }} />
         </div>
         {p.keyMetrics.length > 0 && (
           <div className="stack" style={{ ["--gap" as string]: "8px" }}>
@@ -58,7 +58,7 @@ function CaseStudy({ p, recs, profile, set }: DocProps) {
             <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(3, p.keyMetrics.length)}, minmax(0,1fr))`, gap: 8 }}>
               {p.keyMetrics.map((m, i) => (
                 <div key={i} style={{ borderRadius: 14, background: TILE[i % 3], padding: "12px 12px 14px" }}>
-                  <div style={{ fontSize: 20, fontWeight: 800, letterSpacing: "-0.03em" }}>{m.value}</div>
+                  <div style={{ fontSize: 17, fontWeight: 700, letterSpacing: "-0.03em" }}>{m.value}</div>
                   <div className="t-cap" style={{ color: "var(--text-2)" }}>{m.label}</div>
                 </div>
               ))}
@@ -72,7 +72,7 @@ function CaseStudy({ p, recs, profile, set }: DocProps) {
               <div className="row nowrap" style={{ ["--gap" as string]: "12px" }}>
                 {r.photo ? <img src={r.photo} alt="" className="thumb" style={{ width: 56, height: 56 }} /> : <span className="thumb" style={{ width: 56, height: 56, background: "#fff" }}><Icon3D name="folder" size={30} /></span>}
                 <div className="stack grow" style={{ ["--gap" as string]: "2px" }}>
-                  <b style={{ fontSize: 15 }}>{r.title}</b>
+                  <b style={{ fontSize: 14 }}>{r.title}</b>
                   <span className="t-cap muted">{r.period}{r.role ? ` · ${r.role}` : ""}</span>
                 </div>
               </div>
@@ -90,29 +90,29 @@ function Simple({ p, recs, profile, set }: DocProps) {
   return (
     <div className="stack" style={{ padding: "30px 24px 30px", ["--gap" as string]: "22px" }}>
       <div className="stack" style={{ ["--gap" as string]: "4px", borderBottom: "2px solid var(--d)", paddingBottom: 16 }}>
-        <b style={{ fontSize: 28, letterSpacing: "-0.04em" }}>{profile.name}</b>
+        <b style={{ fontSize: 22, letterSpacing: "-0.04em" }}>{profile.name}</b>
         <span className="t-sm sub">{profile.title} · {profile.years}{profile.email ? ` · ${profile.email}` : ""}</span>
       </div>
       <div className="stack" style={{ ["--gap" as string]: "6px" }}>
-        <Editable value={p.headline} onSave={(v) => set({ headline: v })} style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.45 }} />
-        <Editable as="p" value={p.summary} onSave={(v) => set({ summary: v })} style={{ fontSize: 14, lineHeight: 1.75, color: "var(--text-2)" }} />
+        <Editable value={p.headline} onSave={(v) => set({ headline: v })} style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.45 }} />
+        <Editable as="p" value={p.summary} onSave={(v) => set({ summary: v })} style={{ fontSize: 13, lineHeight: 1.75, color: "var(--text-2)" }} />
       </div>
       {p.keyMetrics.length > 0 && (
         <div className="row" style={{ ["--gap" as string]: "0px", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
           {p.keyMetrics.map((m, i) => (
             <div key={i} className="grow" style={{ padding: "12px 0", borderLeft: i ? "1px solid var(--line)" : 0, paddingLeft: i ? 14 : 0 }}>
-              <div style={{ fontSize: 20, fontWeight: 800, color: "var(--p)" }}>{m.value}</div>
+              <div style={{ fontSize: 17, fontWeight: 700, color: "var(--p)" }}>{m.value}</div>
               <div className="t-cap muted">{m.label}</div>
             </div>
           ))}
         </div>
       )}
       <div className="stack" style={{ ["--gap" as string]: "18px" }}>
-        <b style={{ fontSize: 13, letterSpacing: "0.08em", color: "var(--text-3)" }}>EXPERIENCE</b>
+        <b style={{ fontSize: 12, letterSpacing: "0.08em", color: "var(--text-3)" }}>EXPERIENCE</b>
         {recs.map((r) => (
           <div key={r.id} className="stack" style={{ ["--gap" as string]: "6px" }}>
             <div className="row between nowrap" style={{ alignItems: "baseline" }}>
-              <b style={{ fontSize: 16 }}>{r.title}</b>
+              <b style={{ fontSize: 14 }}>{r.title}</b>
               <span className="t-cap muted" style={{ flexShrink: 0 }}>{r.period}</span>
             </div>
             {r.role && <span className="t-cap sub">{r.role}</span>}
@@ -132,18 +132,18 @@ function OnePage({ p, recs, profile, set }: DocProps) {
         <div className="row nowrap" style={{ ["--gap" as string]: "12px" }}>
           <Avatar name={profile.name} size={48} />
           <div className="stack" style={{ ["--gap" as string]: "0px" }}>
-            <b style={{ fontSize: 20 }}>{profile.name}</b>
+            <b style={{ fontSize: 17 }}>{profile.name}</b>
             <span className="t-cap" style={{ opacity: 0.75 }}>{profile.title} · {profile.years}</span>
           </div>
         </div>
-        <Editable value={p.headline} onSave={(v) => set({ headline: v })} style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }} />
+        <Editable value={p.headline} onSave={(v) => set({ headline: v })} style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.45 }} />
       </div>
       <div className="onepage-grid" style={{ padding: "20px 22px 24px" }}>
         <div className="stack" style={{ ["--gap" as string]: "16px" }}>
-          <Editable as="p" value={p.summary} onSave={(v) => set({ summary: v })} style={{ fontSize: 13, lineHeight: 1.7, color: "var(--text-2)" }} />
+          <Editable as="p" value={p.summary} onSave={(v) => set({ summary: v })} style={{ fontSize: 12, lineHeight: 1.7, color: "var(--text-2)" }} />
           {p.keyMetrics.map((m, i) => (
             <div key={i} className="row nowrap" style={{ ["--gap" as string]: "10px" }}>
-              <span style={{ fontSize: 20, fontWeight: 800, color: "var(--p)", minWidth: 64 }}>{m.value}</span>
+              <span style={{ fontSize: 17, fontWeight: 700, color: "var(--p)", minWidth: 64 }}>{m.value}</span>
               <span className="t-cap sub">{m.label}</span>
             </div>
           ))}
@@ -152,7 +152,7 @@ function OnePage({ p, recs, profile, set }: DocProps) {
         <div className="stack" style={{ ["--gap" as string]: "14px" }}>
           {recs.map((r) => (
             <div key={r.id} className="stack" style={{ ["--gap" as string]: "4px", borderLeft: "3px solid var(--p)", paddingLeft: 12 }}>
-              <b style={{ fontSize: 14 }}>{r.title}</b>
+              <b style={{ fontSize: 13 }}>{r.title}</b>
               <span className="t-cap muted">{r.period}</span>
               <span className="t-sm sub">{r.result || r.action}</span>
             </div>

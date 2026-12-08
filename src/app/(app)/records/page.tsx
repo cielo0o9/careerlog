@@ -45,7 +45,7 @@ function RecordsInner() {
                   <span style={{ width: 56, height: 56, borderRadius: 12, background: "#F5F6FA", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Icon3D name={CAT_ICON[r.category]} size={36} /></span>
                 )}
                 <div className="grow stack" style={{ ["--gap" as string]: "4px" }}>
-                  <b style={{ fontSize: 15 }}>{r.title}</b>
+                  <b style={{ fontSize: 14 }}>{r.title}</b>
                   <span className="small muted">{r.period} · {r.result || "성과 미입력"}</span>
                   <div className="row" style={{ ["--gap" as string]: "6px" }}>
                     <span className="tag gray">{r.category}</span>

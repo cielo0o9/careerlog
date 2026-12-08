@@ -31,7 +31,7 @@ export default function PayPage() {
         {plan === k && <span style={{ width: 10, height: 10, borderRadius: "50%", background: "var(--p)" }} />}
       </span>
       <span className="grow stack" style={{ ["--gap" as string]: "3px" }}><b>{title}</b><span className="small muted" style={{ fontWeight: 500 }}>{sub}</span></span>
-      <b style={{ fontSize: 17 }}>{won(price)}</b>
+      <b style={{ fontSize: 15 }}>{won(price)}</b>
     </button>
   );
 
@@ -57,8 +57,8 @@ export default function PayPage() {
         <section className="card side-col" style={{ gap: 14 }}>
           <h2 className="h-sec">결제 정보</h2>
           <div className="row between small muted"><span>상품 금액</span><span>{won(amount)}</span></div>
-          <div className="row between" style={{ alignItems: "baseline" }}><b>총 결제 금액</b><b style={{ fontSize: 28 }}>{won(amount)}</b></div>
-          <label className="row" style={{ fontSize: 14, cursor: "pointer", flexWrap: "nowrap" }}>
+          <div className="row between" style={{ alignItems: "baseline" }}><b>총 결제 금액</b><b style={{ fontSize: 22 }}>{won(amount)}</b></div>
+          <label className="row" style={{ fontSize: 13, cursor: "pointer", flexWrap: "nowrap" }}>
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ width: 20, height: 20, accentColor: "var(--p)" }} />
             결제 내용을 확인했으며 이에 동의합니다
           </label>

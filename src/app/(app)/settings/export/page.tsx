@@ -34,7 +34,7 @@ export default function ExportPage() {
   return (
     <>
       <PageHeader title="내 데이터 내보내기" back={{ href: "/settings/privacy", label: "개인정보 및 보안" }} />
-      <h2 style={{ fontSize: 24, fontWeight: 800, lineHeight: 1.35 }}>모든 기록을<br />파일로 받아요</h2>
+      <h2 style={{ fontSize: 20, fontWeight: 700, lineHeight: 1.35 }}>모든 기록을<br />파일로 받아요</h2>
       <Opt k="json" title="JSON" sub="다른 서비스로 옮길 때" />
       <Opt k="pdf" title="PDF" sub="읽기 좋은 문서 형태 (인쇄 창에서 PDF로 저장)" />
       <section className="card row" style={{ flexWrap: "nowrap" }}>

@@ -24,7 +24,7 @@ export default function JobsPage() {
                   <span className="small muted">{j.company || "회사명 미확인"} · {dateKo(j.createdAt)}</span>
                   <b>{j.position}</b>
                 </div>
-                {p && <b style={{ color: p.matchScore >= 70 ? "var(--p)" : "#D97706", fontSize: 18 }}>{p.matchScore}%</b>}
+                {p && <b style={{ color: p.matchScore >= 70 ? "var(--p)" : "#D97706", fontSize: 16 }}>{p.matchScore}%</b>}
                 <span className="btn btn-light sm">{p ? "포트폴리오 보기" : "다시 분석"}</span>
               </Link>
             );

@@ -42,13 +42,13 @@ export default function Landing() {
       <section style={{ padding: "72px 0 40px" }}>
         <div className="row between" style={{ ...W, ["--gap" as string]: "48px", alignItems: "center" }}>
           <div className="stack" style={{ flex: "1 1 440px", maxWidth: 560, ["--gap" as string]: "22px" }}>
-            <span className="row small" style={{ alignSelf: "flex-start", background: "#fff", border: "1px solid var(--line)", borderRadius: 999, padding: "8px 14px", fontWeight: 700, color: "var(--p)", ["--gap" as string]: "6px" }}>
+            <span className="row small" style={{ alignSelf: "flex-start", background: "#fff", border: "1px solid var(--line)", borderRadius: 999, padding: "8px 14px", fontWeight: 600, color: "var(--p)", ["--gap" as string]: "6px" }}>
               <Icon name="spark" size={16} />12월 31일 출시 · 지금 사전 신청 중
             </span>
-            <h1 style={{ fontSize: "clamp(38px, 5.2vw, 60px)", fontWeight: 800, lineHeight: 1.2, letterSpacing: -1.5 }}>기록만 하세요.<br />포트폴리오는<br /><span style={{ color: "var(--p)" }}>커리로그</span>가.</h1>
+            <h1 style={{ fontSize: "clamp(38px, 5.2vw, 60px)", fontWeight: 700, lineHeight: 1.2, letterSpacing: -1.5 }}>기록만 하세요.<br />포트폴리오는<br /><span style={{ color: "var(--p)" }}>커리로그</span>가.</h1>
             <p style={{ fontSize: 19, lineHeight: 1.65, color: "#4B5563" }}>AI 질문에 답하면 경력이 성과 중심으로 정리되고, 공고 하나만 넣으면 맞춤 포트폴리오가 완성돼요.</p>
             <WaitlistForm />
-            <span className="small muted">사전 신청하면 첫 포트폴리오 1건 무료 · <Link href="/welcome" style={{ fontWeight: 700 }}>앱 미리 써보기</Link></span>
+            <span className="small muted">사전 신청하면 첫 포트폴리오 1건 무료 · <Link href="/welcome" style={{ fontWeight: 600 }}>앱 미리 써보기</Link></span>
           </div>
           <div className="row" style={{ flex: "1 1 380px", justifyContent: "center", ["--gap" as string]: "0px", flexWrap: "nowrap" }}>
             <div style={{ transform: "translateY(30px) rotate(-4deg)", marginRight: -50 }}><Phone src="/photos/office.jpg" scale={0.9} /></div>
@@ -59,7 +59,7 @@ export default function Landing() {
 
       <section style={{ padding: "72px 0" }}>
         <div className="stack" style={{ ...W, ["--gap" as string]: "32px" }}>
-          <h2 className="center" style={{ fontSize: "clamp(26px, 3.4vw, 38px)", fontWeight: 800 }}>포트폴리오 만들 때, 이런 적 없나요?</h2>
+          <h2 className="center" style={{ fontSize: "clamp(26px, 3.4vw, 38px)", fontWeight: 700 }}>포트폴리오 만들 때, 이런 적 없나요?</h2>
           <div className="grid" style={{ ["--min" as string]: "260px", ["--gap" as string]: "20px" }}>
             {problems.map(([i, t, s]) => (
               <div key={t} className="card stack" style={{ padding: 28 }}><Icon3D name={i} size={48} /><b style={{ fontSize: 19 }}>{t}</b><p className="muted" style={{ lineHeight: 1.6 }}>{s}</p></div>
@@ -71,13 +71,13 @@ export default function Landing() {
       <section id="how" style={{ padding: "72px 0", background: "#fff" }}>
         <div className="stack" style={{ ...W, ["--gap" as string]: "40px" }}>
           <div className="stack center" style={{ ["--gap" as string]: "10px" }}>
-            <span style={{ fontWeight: 800, color: "var(--p)" }}>사용 방법</span>
-            <h2 style={{ fontSize: "clamp(26px, 3.4vw, 38px)", fontWeight: 800 }}>세 단계면 지원 준비 끝</h2>
+            <span style={{ fontWeight: 700, color: "var(--p)" }}>사용 방법</span>
+            <h2 style={{ fontSize: "clamp(26px, 3.4vw, 38px)", fontWeight: 700 }}>세 단계면 지원 준비 끝</h2>
           </div>
           <div className="grid" style={{ ["--min" as string]: "240px", ["--gap" as string]: "32px" }}>
             {steps.map(([i, t, s], n) => (
               <div key={t} className="stack" style={{ ["--gap" as string]: "10px" }}>
-                <div className="row"><Icon3D name={i} size={52} /><span className="small" style={{ fontWeight: 800, color: "var(--p)" }}>STEP {n + 1}</span></div>
+                <div className="row"><Icon3D name={i} size={52} /><span className="small" style={{ fontWeight: 700, color: "var(--p)" }}>STEP {n + 1}</span></div>
                 <b style={{ fontSize: 21 }}>{t}</b><p className="muted" style={{ lineHeight: 1.6 }}>{s}</p>
               </div>
             ))}
@@ -87,7 +87,7 @@ export default function Landing() {
 
       <section style={{ padding: "80px 0", background: "var(--d)" }}>
         <div className="stack" style={{ ...W, ["--gap" as string]: "32px" }}>
-          <h2 className="center" style={{ fontSize: "clamp(26px, 3.4vw, 38px)", fontWeight: 800, color: "#fff" }}>내 경력은 안전하게</h2>
+          <h2 className="center" style={{ fontSize: "clamp(26px, 3.4vw, 38px)", fontWeight: 700, color: "#fff" }}>내 경력은 안전하게</h2>
           <div className="grid" style={{ ["--min" as string]: "260px", ["--gap" as string]: "20px" }}>
             {[["lock", "AI 학습에 쓰지 않아요", "입력한 기록은 포트폴리오를 만드는 데만 써요."], ["doc", "언제든 내보내고 삭제", "모든 기록을 파일로 받거나 한 번에 지울 수 있어요."], ["clip", "내보내기 전 직접 확인", "AI가 만든 내용은 꼭 확인하고 고친 뒤에 내보내요."]].map(([i, t, s]) => (
               <div key={t} className="stack" style={{ padding: 24, borderRadius: 22, background: "rgba(255,255,255,.08)", ["--gap" as string]: "10px" }}>
@@ -101,8 +101,8 @@ export default function Landing() {
       <section id="pricing" style={{ padding: "88px 0" }}>
         <div className="stack" style={{ ...W, alignItems: "center", ["--gap" as string]: "36px" }}>
           <div className="stack center" style={{ ["--gap" as string]: "10px" }}>
-            <span style={{ fontWeight: 800, color: "var(--p)" }}>요금</span>
-            <h2 style={{ fontSize: "clamp(26px, 3.4vw, 38px)", fontWeight: 800 }}>기록은 무료, 필요할 때만 결제</h2>
+            <span style={{ fontWeight: 700, color: "var(--p)" }}>요금</span>
+            <h2 style={{ fontSize: "clamp(26px, 3.4vw, 38px)", fontWeight: 700 }}>기록은 무료, 필요할 때만 결제</h2>
           </div>
           <div className="row" style={{ ["--gap" as string]: "20px", justifyContent: "center", width: "100%", alignItems: "stretch" }}>
             {[
@@ -126,7 +126,7 @@ export default function Landing() {
         <div style={W}>
           <div className="row between" style={{ borderRadius: 32, background: "linear-gradient(120deg,#4F46E5,#6D5BF5 60%,#8B7CFF)", padding: "clamp(32px,6vw,60px)", ["--gap" as string]: "28px" }}>
             <div className="stack" style={{ flex: "1 1 360px", color: "#fff", ["--gap" as string]: "12px" }}>
-              <h2 style={{ fontSize: "clamp(26px, 3.6vw, 40px)", fontWeight: 800, lineHeight: 1.3 }}>다음 지원서는<br />커리로그로 준비하세요</h2>
+              <h2 style={{ fontSize: "clamp(26px, 3.6vw, 40px)", fontWeight: 700, lineHeight: 1.3 }}>다음 지원서는<br />커리로그로 준비하세요</h2>
               <p style={{ opacity: 0.88 }}>출시 소식을 가장 먼저 알려드릴게요.</p>
             </div>
             <div style={{ flex: "1 1 360px" }}><WaitlistForm dark /></div>

@@ -33,7 +33,7 @@ function DetailInner() {
   return (
     <>
       <PageHeader title="기록 상세" back={{ href: "/records", label: "기록 보관함" }}
-        mobileRight={<button className="text-btn" style={{ fontSize: 15 }} onClick={save}>저장</button>}
+        mobileRight={<button className="text-btn" style={{ fontSize: 14 }} onClick={save}>저장</button>}
         actions={<>
           <button className="btn btn-secondary sm" onClick={remove}><Icon name="trash" size={16} />삭제</button>
           <button className="btn btn-primary sm" onClick={save}>저장</button>
@@ -62,7 +62,7 @@ function DetailInner() {
             ))}
             <form onSubmit={(e) => { e.preventDefault(); addSkill(); }}>
               <input aria-label="역량 추가" value={skill} onChange={(e) => setSkill(e.target.value)} onBlur={addSkill} placeholder="+ 역량 추가"
-                style={{ border: "1px dashed var(--p-line)", background: "transparent", borderRadius: 6, height: 24, padding: "0 8px", fontSize: 12, fontWeight: 700, width: 96, color: "var(--p)", outline: "none" }} />
+                style={{ border: "1px dashed var(--p-line)", background: "transparent", borderRadius: 6, height: 24, padding: "0 8px", fontSize: 12, fontWeight: 600, width: 96, color: "var(--p)", outline: "none" }} />
             </form>
           </div>
 

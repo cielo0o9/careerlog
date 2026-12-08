@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 import { ICONS3D } from "@/lib/icons3d-data";
 
 const LINE: Record<string, string> = {
@@ -37,10 +37,13 @@ export function Icon({ name, size = 22, color = "currentColor", stroke = 2 }: { 
 }
 
 export function Icon3D({ name, size = 40 }: { name: string; size?: number }) {
+  // 같은 아이콘이 숨겨진 영역(모바일/PC)에도 있으면 그라데이션 id가 겹쳐 안 보이므로, 아이콘마다 id를 따로 붙여요
+  const uidp = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const html = (ICONS3D[name] || "").replace(/id="([^"]+)"/g, `id="$1${uidp}"`).replace(/url\(#([^)]+)\)/g, `url(#$1${uidp})`).replace(/href="#([^"]+)"/g, `href="#$1${uidp}"`);
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true"
-      style={{ display: "block", flexShrink: 0, filter: "drop-shadow(0 4px 6px rgba(30,27,75,0.18))" }}
-      dangerouslySetInnerHTML={{ __html: ICONS3D[name] || "" }} />
+      style={{ display: "block", flexShrink: 0, filter: "drop-shadow(0 3px 4px rgba(30,27,75,0.12))" }}
+      dangerouslySetInnerHTML={{ __html: html }} />
   );
 }
 
@@ -60,7 +63,7 @@ export function Logo({ size = 26, href = "/" }: { size?: number; href?: string }
   return (
     <Link href={href} aria-label="커리로그 홈" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
       <Mark size={size} />
-      <span style={{ fontWeight: 800, fontSize: size * 0.8, letterSpacing: "-0.03em", color: "var(--d)" }}>
+      <span style={{ fontWeight: 700, fontSize: size * 0.8, letterSpacing: "-0.03em", color: "var(--d)" }}>
         Career<span style={{ color: "var(--p)" }}>Log</span>
       </span>
     </Link>
@@ -69,7 +72,7 @@ export function Logo({ size = 26, href = "/" }: { size?: number; href?: string }
 
 export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
   return (
-    <span aria-hidden="true" style={{ width: size, height: size, borderRadius: "50%", background: "var(--l)", color: "var(--p)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: size * 0.34, flexShrink: 0 }}>
+    <span aria-hidden="true" style={{ width: size, height: size, borderRadius: "50%", background: "var(--l)", color: "var(--p)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: size * 0.34, flexShrink: 0 }}>
       {name.slice(-2)}
     </span>
   );
@@ -113,7 +116,7 @@ export function Ring({ pct, size = 96, label = "매칭도", stroke = 9, bg = "#E
           strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} style={{ transition: "stroke-dashoffset .9s var(--ease)" }} />
       </svg>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-        <span style={{ fontSize: Math.round(size / 4.2), fontWeight: 800, color: "var(--p)", letterSpacing: "-0.03em", lineHeight: 1.1 }}>{pct}%</span>
+        <span style={{ fontSize: Math.round(size / 4.2), fontWeight: 700, color: "var(--p)", letterSpacing: "-0.03em", lineHeight: 1.1 }}>{pct}%</span>
         {size >= 80 && <span style={{ fontSize: 11, color: "var(--text-3)" }}>{label}</span>}
       </div>
     </div>
@@ -124,9 +127,9 @@ export function SkillBar({ skill, score }: { skill: string; score: number }) {
   const ok = score >= 60;
   return (
     <div className="stack" style={{ ["--gap" as string]: "8px" }}>
-      <div className="row between nowrap" style={{ fontSize: 14 }}>
+      <div className="row between nowrap" style={{ fontSize: 13 }}>
         <b className="ellipsis">{skill}</b>
-        <span style={{ color: ok ? "var(--p)" : "var(--warn)", fontWeight: 700, fontSize: 13, flexShrink: 0 }}>{ok ? "충분해요" : "보완 필요"}</span>
+        <span style={{ color: ok ? "var(--p)" : "var(--warn)", fontWeight: 600, fontSize: 12, flexShrink: 0 }}>{ok ? "충분해요" : "보완 필요"}</span>
       </div>
       <div className="bar"><span style={{ width: `${score}%`, background: ok ? "var(--p)" : "var(--warn)" }} /></div>
     </div>
@@ -157,8 +160,8 @@ export function PhotoCard({ href, src, title, sub, tag, height = 220 }: { href: 
         {tag ? <span className="pc-tag">{tag}</span> : <span />}
         <div className="row between" style={{ alignItems: "flex-end", flexWrap: "nowrap" }}>
           <div className="stack" style={{ ["--gap" as string]: "3px", minWidth: 0 }}>
-            <b style={{ fontSize: height < 150 ? 14 : 17, lineHeight: 1.3, ...(height < 150 ? { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } : {}) }}>{title}</b>
-            <span style={{ fontSize: height < 150 ? 11 : 13, opacity: 0.85, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{sub}</span>
+            <b style={{ fontSize: height < 150 ? 13 : 15, lineHeight: 1.3, ...(height < 150 ? { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } : {}) }}>{title}</b>
+            <span style={{ fontSize: height < 150 ? 11 : 12, opacity: 0.85, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{sub}</span>
           </div>
           <span className="pc-arrow" style={height < 150 ? { width: 30, height: 30 } : undefined}><Icon name="right" size={16} color="var(--d)" stroke={2.4} /></span>
         </div>
@@ -172,7 +175,7 @@ export function Stat({ icon, value, label, compact }: { icon: string; value: str
     <div className="card" style={{ padding: compact ? 12 : 18, display: "flex", alignItems: "center", gap: compact ? 8 : 14 }}>
       <Icon3D name={icon} size={compact ? 30 : 42} />
       <div className="stack" style={{ ["--gap" as string]: "0px", minWidth: 0 }}>
-        <span style={{ fontSize: compact ? 20 : 24, fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.3 }}>{value}</span>
+        <span style={{ fontSize: compact ? 20 : 24, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.3 }}>{value}</span>
         <span className="t-cap muted ellipsis">{label}</span>
       </div>
     </div>
@@ -186,14 +189,14 @@ export function PageHeader({ title, sub, actions, back, mobileRight, mobileTitle
     <>
       <div className="stack desk-only" style={{ ["--gap" as string]: "10px" }}>
         {back && (
-          <Link href={back.href} style={{ fontSize: 14, fontWeight: 700, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}>
+          <Link href={back.href} style={{ fontSize: 13, fontWeight: 600, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4 }}>
             <Icon name="back" size={16} /> {back.label}
           </Link>
         )}
         <div className="row between" style={{ alignItems: "flex-end" }}>
           <div className="stack" style={{ ["--gap" as string]: "6px" }}>
             <h1 className="h-page">{title}</h1>
-            {sub && <p className="muted" style={{ fontSize: 15 }}>{sub}</p>}
+            {sub && <p className="muted" style={{ fontSize: 14 }}>{sub}</p>}
           </div>
           {actions && <div className="row">{actions}</div>}
         </div>
@@ -234,7 +237,7 @@ export function Empty({ icon, title, sub, action }: { icon: string; title: strin
   return (
     <div className="card center stack" style={{ alignItems: "center", padding: "40px 24px", ["--gap" as string]: "10px" }}>
       <Icon3D name={icon} size={64} />
-      <b style={{ fontSize: 17 }}>{title}</b>
+      <b style={{ fontSize: 15 }}>{title}</b>
       {sub && <span className="muted small">{sub}</span>}
       {action}
     </div>

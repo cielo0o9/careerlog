@@ -11,7 +11,7 @@ export default function NotificationsPage() {
 
   return (
     <>
-      <PageHeader title="알림" back={{ href: "/home", label: "홈" }} mobileRight={<button className="small" style={{ border: 0, background: "none", color: "var(--p)", fontWeight: 700, cursor: "pointer" }} onClick={() => read()}>모두 읽음</button>} sub={`읽지 않은 알림 ${unread}개`} actions={<button className="btn btn-secondary sm" onClick={() => read()}>모두 읽음</button>} />
+      <PageHeader title="알림" back={{ href: "/home", label: "홈" }} mobileRight={<button className="small" style={{ border: 0, background: "none", color: "var(--p)", fontWeight: 600, cursor: "pointer" }} onClick={() => read()}>모두 읽음</button>} sub={`읽지 않은 알림 ${unread}개`} actions={<button className="btn btn-secondary sm" onClick={() => read()}>모두 읽음</button>} />
       <section className="card divided" style={{ padding: "6px 22px" }}>
         {data.notices.map((n) => (
           <Link key={n.id} href={n.href} onClick={() => read(n.id)} className="row" style={{ textDecoration: "none", color: "var(--d)", padding: "16px 0", flexWrap: "nowrap" }}>

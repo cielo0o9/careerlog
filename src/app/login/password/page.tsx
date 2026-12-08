@@ -11,7 +11,7 @@ export default function PasswordPage() {
   return (
     <AuthShell>
       <section className="card stack" style={{ maxWidth: 460, width: "100%", margin: "0 auto", padding: 32 }}>
-        <Link href="/login" className="small" style={{ fontWeight: 700, textDecoration: "none" }}>← 로그인으로</Link>
+        <Link href="/login" className="small" style={{ fontWeight: 600, textDecoration: "none" }}>← 로그인으로</Link>
         <h1 className="h-page">비밀번호 찾기</h1>
         <p className="muted">가입한 이메일로 비밀번호 재설정 링크를 보내드려요.</p>
         <Field label="이메일" type="email" value={email} onChange={setEmail} placeholder="you@example.com" />

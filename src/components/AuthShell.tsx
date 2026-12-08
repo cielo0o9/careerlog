@@ -16,7 +16,7 @@ export default function AuthShell({ children, step }: { children: ReactNode; ste
               const n = i + 1;
               const on = n <= step;
               return (
-                <li key={t} className="row" style={{ ["--gap" as string]: "6px", fontSize: 13, fontWeight: n === step ? 800 : 600, color: on ? "var(--p)" : "#9CA3AF", flexWrap: "nowrap" }} aria-current={n === step ? "step" : undefined}>
+                <li key={t} className="row" style={{ ["--gap" as string]: "6px", fontSize: 12, fontWeight: n === step ? 800 : 600, color: on ? "var(--p)" : "#9CA3AF", flexWrap: "nowrap" }} aria-current={n === step ? "step" : undefined}>
                   <span style={{ width: 24, height: 24, borderRadius: "50%", background: on ? "var(--p)" : "#E5E7EB", color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 12 }}>{n}</span>
                   <span className="desk-only">{t}</span>
                 </li>

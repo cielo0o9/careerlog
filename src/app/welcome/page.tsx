@@ -4,7 +4,7 @@ import { Icon3D } from "@/components/ui";
 /** 앱 첫 화면(온보딩). 휴대폰에서 '홈 화면에 추가'로 열면 여기서 시작해요. */
 export default function WelcomePage() {
   const float = (style: React.CSSProperties, icon: string, text: React.ReactNode) => (
-    <div style={{ position: "absolute", ...style, background: "#fff", borderRadius: 16, padding: "8px 12px 8px 8px", boxShadow: "0 14px 30px -14px rgba(30,27,75,.45)", display: "flex", alignItems: "center", gap: 8, fontSize: 13, fontWeight: 800 }}>
+    <div style={{ position: "absolute", ...style, background: "#fff", borderRadius: 16, padding: "8px 12px 8px 8px", boxShadow: "0 14px 30px -14px rgba(30,27,75,.45)", display: "flex", alignItems: "center", gap: 8, fontSize: 12, fontWeight: 700 }}>
       <Icon3D name={icon} size={30} />{text}
     </div>
   );
@@ -19,7 +19,7 @@ export default function WelcomePage() {
           {float({ right: 24, bottom: 0 }, "folder", "포트폴리오 완성")}
         </div>
         <div className="stack" style={{ ["--gap" as string]: "12px" }}>
-          <h1 style={{ fontSize: 28, fontWeight: 800, lineHeight: 1.35, letterSpacing: -0.5 }}>기록만 하세요.<br />포트폴리오는 <span style={{ color: "var(--p)" }}>커리로그</span>가.</h1>
+          <h1 style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.35, letterSpacing: -0.5 }}>기록만 하세요.<br />포트폴리오는 <span style={{ color: "var(--p)" }}>커리로그</span>가.</h1>
           <p className="muted" style={{ lineHeight: 1.6 }}>AI 질문에 답하면 경력이 정리되고, 공고 하나만 넣으면 맞춤 포트폴리오가 완성돼요.</p>
         </div>
         <div className="row" style={{ ["--gap" as string]: "6px" }}>

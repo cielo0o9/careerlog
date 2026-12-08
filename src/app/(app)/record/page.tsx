@@ -97,10 +97,10 @@ export default function RecordPage() {
   return (
     <div className="narrow stack" style={{ ["--gap" as string]: "16px" }}>
       <PageHeader title="이번 주 기록" sub="AI 질문에 답하면 문제·행동·성과로 정리돼요" back={{ href: "/home", label: "홈" }}
-        mobileRight={result ? <button className="text-btn" style={{ fontSize: 15 }} onClick={saveRecord}>완료</button> : null} />
+        mobileRight={result ? <button className="text-btn" style={{ fontSize: 14 }} onClick={saveRecord}>완료</button> : null} />
 
       <div className="row nowrap" style={{ ["--gap" as string]: "10px" }}>
-        <span className="row nowrap" style={{ ["--gap" as string]: "4px", color: "var(--p)", fontWeight: 800, fontSize: 13, flexShrink: 0 }}>
+        <span className="row nowrap" style={{ ["--gap" as string]: "4px", color: "var(--p)", fontWeight: 700, fontSize: 12, flexShrink: 0 }}>
           <Icon name="spark" size={16} />AI 기록 도우미
         </span>
         <span className="t-cap muted" style={{ flexShrink: 0 }}>{result ? "정리 완료" : `질문 ${asked} / ${QUESTIONS.length}`}</span>
@@ -110,7 +110,7 @@ export default function RecordPage() {
       <div className="stack" style={{ ["--gap" as string]: "10px" }} aria-live="polite">
         {msgs.map((m, i) => (
           <div key={i} className="rise" style={{
-            alignSelf: m.from === "bot" ? "flex-start" : "flex-end", maxWidth: "82%", padding: "12px 16px", fontSize: 15, lineHeight: 1.55,
+            alignSelf: m.from === "bot" ? "flex-start" : "flex-end", maxWidth: "82%", padding: "12px 16px", fontSize: 14, lineHeight: 1.55,
             background: m.from === "bot" ? "var(--surface)" : "var(--p)", color: m.from === "bot" ? "var(--text)" : "#fff",
             borderRadius: m.from === "bot" ? "20px 20px 20px 6px" : "20px 20px 6px 20px",
             boxShadow: m.from === "bot" ? "var(--sh-1)" : "var(--sh-p)",
@@ -144,15 +144,15 @@ export default function RecordPage() {
           </div>
           {editing ? (
             <input aria-label="제목" value={result.title} onChange={(e) => setResult({ ...result, title: e.target.value })}
-              style={{ fontSize: 17, fontWeight: 800, border: 0, borderBottom: "1.5px solid var(--p)", outline: "none", padding: "4px 0", color: "var(--text)" }} />
+              style={{ fontSize: 15, fontWeight: 700, border: 0, borderBottom: "1.5px solid var(--p)", outline: "none", padding: "4px 0", color: "var(--text)" }} />
           ) : <b className="t-lead">{result.title}</b>}
           <div className="stack" style={{ ["--gap" as string]: "10px" }}>
             {PAR.map(([k, label]) => (
-              <div key={k} className="row nowrap" style={{ alignItems: "flex-start", ["--gap" as string]: "14px", fontSize: 14, lineHeight: 1.6 }}>
+              <div key={k} className="row nowrap" style={{ alignItems: "flex-start", ["--gap" as string]: "14px", fontSize: 13, lineHeight: 1.6 }}>
                 <b style={{ color: "var(--p)", width: 28, flexShrink: 0 }}>{label}</b>
                 {editing ? (
                   <textarea aria-label={label} rows={2} value={result[k]} onChange={(e) => setResult({ ...result, [k]: e.target.value })}
-                    style={{ flex: 1, border: 0, background: "var(--surface-2)", borderRadius: 10, padding: "8px 10px", fontSize: 14, outline: "none", resize: "none", color: "var(--text)" }} />
+                    style={{ flex: 1, border: 0, background: "var(--surface-2)", borderRadius: 10, padding: "8px 10px", fontSize: 13, outline: "none", resize: "none", color: "var(--text)" }} />
                 ) : <span className="sub grow">{result[k] || <span className="muted">비어 있어요</span>}</span>}
               </div>
             ))}
