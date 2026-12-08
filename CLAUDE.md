@@ -1,0 +1,42 @@
+# CLAUDE.md — 커리로그 개발 안내 (Claude Code용)
+
+이 파일은 Claude Code가 이 프로젝트를 이어서 개발할 때 읽는 안내서입니다.
+
+## 제품
+- 한 줄 정의: AI 질문에 답만 하면 쌓이는 경력 기록으로, 공고 하나만 넣으면 맞춤 포트폴리오를 만들어주는 앱
+- 타겟: 이직 준비 중인 3~7년 차 직장인(1차), 취업 준비생(2차)
+- 가격: 기록 무료, 포트폴리오 1건 9,900원, 3건 묶음 24,900원, 사전 신청자 첫 1건 무료
+- 디자인 기준: 인디고 #4F46E5 / 네이비 #1E1B4B / 배경 #F5F6FA, 글꼴 Pretendard, 3D 아이콘(`src/lib/icons3d-data.ts`)
+
+## 기술
+- Next.js 16 App Router + TypeScript, 스타일은 `src/app/globals.css` 의 유틸 클래스와 인라인 스타일
+- 반응형: 900px 이상은 사이드바, 미만은 하단 메뉴 (`src/components/AppShell.tsx`)
+- AI: `src/app/api/ai/*` → `src/lib/ai-server.ts` 의 `askClaudeJSON`. 키가 없거나 실패하면 `mock*` 함수로 대체
+- 데이터: `src/lib/store.tsx` (localStorage). 화면은 모두 `useStore()` 만 사용
+
+## 규칙
+- AI는 사용자가 입력한 기록에 없는 성과·숫자를 만들면 안 된다. 프롬프트와 `api/ai/match` 의 id 필터를 유지할 것
+- 화면 문구는 한국어 해요체, 짧게
+- 새 화면은 PC(1440)와 모바일(390) 둘 다 확인
+- 기능을 더하기 전에 기획 문서의 "새 기능 점검 순서"를 따를 것
+
+## 다음 작업 1: Supabase 연결
+1. `supabase/schema.sql` 이 실행되어 있는지 확인
+2. 로그인: `src/app/login/page.tsx` 의 `login()` 을 Supabase Auth 로 교체
+   - 이메일: `supabase().auth.signInWithOtp({ email })` 또는 비밀번호 방식
+   - 카카오·구글: Supabase > Authentication > Providers 에서 설정 후 `signInWithOAuth`
+3. 데이터: `src/lib/store.tsx` 의 load/save 를 Supabase 테이블 읽기·쓰기로 교체
+   - 로그인 전에는 지금처럼 localStorage, 로그인 후에는 Supabase
+   - 테이블 컬럼은 snake_case, 앱 타입은 camelCase 이므로 변환 함수를 둘 것
+4. `(app)` 레이아웃에 로그인 확인을 넣어 비로그인 시 `/login` 으로 보내기
+5. 공개 링크: `/p/[id]` 페이지를 만들고 `is_public and paid` 인 포트폴리오만 보여주기
+
+## 다음 작업 2: 결제 연결 (사업자등록 후)
+- 토스페이먼츠 결제위젯 사용. `src/app/(app)/pay/[id]/page.tsx` 의 `pay()` 호출 부분을 결제 요청으로 교체
+- 승인은 반드시 서버 라우트(`/api/pay/confirm`)에서 `TOSS_SECRET_KEY` 로 처리하고, 성공 시 `payments` 에 기록하고 `profiles.credits` 와 `portfolios.paid` 를 갱신
+- 금액은 클라이언트 값을 믿지 말고 서버에서 plan 으로 다시 계산
+
+## 다음 작업 3: 품질
+- PDF: 지금은 `window.print()` + 인쇄 CSS. 필요하면 서버 PDF 생성으로 교체
+- 템플릿 3종(케이스 스터디·심플·원페이지) 디자인 분리
+- 주간 기록 알림(이메일), 민감 정보 자동 가림

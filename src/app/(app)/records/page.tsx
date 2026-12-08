@@ -1,0 +1,67 @@
+"use client";
+
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useStore } from "@/lib/store";
+import { CATEGORIES, type Category } from "@/lib/types";
+import { Chip, Empty, Icon, Icon3D, PageHeader, Stat } from "@/components/ui";
+
+const CAT_ICON: Record<string, string> = { 프로젝트: "folder", 성과: "chart", "교육·자격": "cap", 리더십: "users", 수상: "award" };
+
+function RecordsInner() {
+  const params = useSearchParams();
+  const initial = (params.get("cat") as Category | null) ?? null;
+  const [cat, setCat] = useState<Category | null>(initial);
+  const { data } = useStore();
+  const list = data.records.filter((r) => !cat || r.category === cat);
+
+  return (
+    <>
+      <PageHeader title="내 기록" sub={`쌓인 경험 ${data.records.length}개`}
+        actions={<><Link href="/onboarding/import" className="btn btn-secondary sm">이력서 가져오기</Link><Link href="/record" className="btn btn-primary sm"><Icon name="plus" size={16} color="#fff" />새 기록</Link></>} />
+      <div className="grid" style={{ ["--min" as string]: "160px" }}>
+        <Stat icon="doc" value={data.records.length} label="누적 기록" />
+        <Stat icon="folder" value={data.records.filter((r) => r.category === "프로젝트").length} label="프로젝트" />
+        <Stat icon="chart" value={data.records.filter((r) => /\d/.test(r.result)).length} label="수치 성과" />
+      </div>
+      <section className="card stack">
+        <div className="row between">
+          <div className="row" style={{ ["--gap" as string]: "8px" }}>
+            <Chip small on={!cat} onClick={() => setCat(null)}>전체</Chip>
+            {CATEGORIES.map((c) => <Chip small key={c} on={cat === c} onClick={() => setCat(c)}>{c}</Chip>)}
+          </div>
+          <Link href="/search" className="btn btn-secondary sm"><Icon name="search" size={16} />검색</Link>
+        </div>
+        {list.length === 0 ? (
+          <Empty icon="doc" title="이 카테고리에는 아직 기록이 없어요" action={<Link href="/record" className="btn btn-light sm">기록하기</Link>} />
+        ) : (
+          <div className="divided">
+            {list.map((r) => (
+              <Link key={r.id} href={`/records/${r.id}`} className="row" style={{ textDecoration: "none", color: "var(--d)", padding: "14px 2px", flexWrap: "nowrap" }}>
+                {r.photo ? (
+                  <img src={r.photo} alt="" style={{ width: 56, height: 56, borderRadius: 12, objectFit: "cover", flexShrink: 0 }} />
+                ) : (
+                  <span style={{ width: 56, height: 56, borderRadius: 12, background: "#F5F6FA", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Icon3D name={CAT_ICON[r.category]} size={36} /></span>
+                )}
+                <div className="grow stack" style={{ ["--gap" as string]: "4px" }}>
+                  <b style={{ fontSize: 15 }}>{r.title}</b>
+                  <span className="small muted">{r.period} · {r.result || "성과 미입력"}</span>
+                  <div className="row" style={{ ["--gap" as string]: "6px" }}>
+                    <span className="tag gray">{r.category}</span>
+                    {r.skills.slice(0, 2).map((s) => <span key={s} className="tag">{s}</span>)}
+                  </div>
+                </div>
+                <Icon name="right" size={18} color="#C4C7D4" />
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+    </>
+  );
+}
+
+export default function RecordsPage() {
+  return <Suspense><RecordsInner /></Suspense>;
+}
