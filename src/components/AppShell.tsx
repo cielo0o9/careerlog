@@ -18,6 +18,11 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname() || "";
   const { data } = useStore();
   const unread = data.notices.some((n) => n.unread);
+  // 화면마다 PC에서의 내용 폭: 한 줄 목록·설정은 좁게, 두 단 화면은 넓게
+  const NARROW = ["/filter", "/share/", "/settings/", "/search", "/notifications", "/pay/done/", "/record"];
+  const MID = ["/records", "/jobs", "/portfolios", "/settings"];
+  const width = path === "/record" || NARROW.some((p) => p !== "/record" && path.startsWith(p)) ? "w-narrow"
+    : MID.some((p) => path === p) ? "w-mid" : "";
   const isOn = (m: string[]) => m.some((p) => path === p || path.startsWith(p + "/"));
 
   return (
@@ -53,7 +58,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
             </Link>
           </div>
         </header>
-        <main className="content">{children}</main>
+        <main className={`content ${width}`}>{children}</main>
       </div>
 
       <nav className="bottomnav no-print" aria-label="하단 메뉴">

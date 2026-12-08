@@ -20,7 +20,7 @@ function Phone({ src, scale = 1 }: { src: string; scale?: number }) {
 
 export default function Landing() {
   const problems = [
-    ["search", "뭘 했는지 기억이 안 나요", "몇 년 치 일을 지원서 앞에서 한 번에 떠올리려니 막막해요."],
+    ["chat", "뭘 했는지 기억이 안 나요", "몇 년 치 일을 지원서 앞에서 한 번에 떠올리려니 막막해요."],
     ["chart", "성과로 쓰는 법을 몰라요", "열심히 한 일인데, 막상 쓰면 업무 나열처럼 보여요."],
     ["doc", "공고마다 새로 만들기 지쳐요", "회사마다 강조할 경험이 달라서 매번 처음부터 다시 써요."],
   ];
@@ -50,7 +50,7 @@ export default function Landing() {
             <WaitlistForm />
             <span className="small muted">사전 신청하면 첫 포트폴리오 1건 무료 · <Link href="/welcome" style={{ fontWeight: 600 }}>앱 미리 써보기</Link></span>
           </div>
-          <div className="row" style={{ flex: "1 1 380px", justifyContent: "center", ["--gap" as string]: "0px", flexWrap: "nowrap" }}>
+          <div className="row hero-phones" style={{ flex: "1 1 380px", justifyContent: "center", ["--gap" as string]: "0px", flexWrap: "nowrap" }}>
             <div style={{ transform: "translateY(30px) rotate(-4deg)", marginRight: -50 }}><Phone src="/photos/office.jpg" scale={0.9} /></div>
             <div style={{ position: "relative", zIndex: 1 }}><Phone src="/photos/banner.jpg" /></div>
           </div>

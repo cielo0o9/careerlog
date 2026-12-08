@@ -219,7 +219,7 @@ b, strong { font-weight: 600; }
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 36px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 5; }
 .searchbox { flex: 0 1 460px; min-width: 0; height: 44px; border-radius: 14px; background: var(--surface-2); display: flex; align-items: center; gap: 10px; padding: 0 16px; text-decoration: none; color: var(--text-3); font-size: 14px; }
-.content { padding: 32px 36px 64px; width: 100%; max-width: 1200px; display: flex; flex-direction: column; gap: 20px; }
+.content { padding: 32px 40px 64px; width: 100%; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
 .bottomnav { display: none; }
 .mobile-only, .mobile-flex, .mobile-block { display: none; }
 .mob-head { align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
@@ -284,3 +284,11 @@ b, strong { font-weight: 600; }
 .onepage-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
 @media (min-width: 560px) { .onepage-grid { grid-template-columns: 0.9fr 1.1fr; gap: 28px; } }
 @media (min-width: 900px) { .mobile-flex, .mobile-block, .mobile-only { display: none !important; } }
+
+/* 랜딩: 작은 화면에서 휴대폰 그림을 줄여 화면 밖으로 넘치지 않게 */
+@media (max-width: 600px) { .hero-phones { zoom: 0.66; } }
+/* 한 줄짜리 화면은 넓은 PC에서 가운데 좁게 (글 읽기 좋은 폭) */
+@media (min-width: 900px) {
+  .content.w-narrow { max-width: 760px; }
+  .content.w-mid { max-width: 1040px; }
+}

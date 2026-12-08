@@ -62,9 +62,11 @@ export default function PayPage() {
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ width: 20, height: 20, accentColor: "var(--p)" }} />
             결제 내용을 확인했으며 이에 동의합니다
           </label>
-          <button className="btn btn-primary block" disabled={!agree} onClick={() => { pay(p.id, plan, amount, method); router.push(`/pay/done/${p.id}`); }}>
-            {won(amount)} 결제하기
-          </button>
+          <div className="mob-bottom">
+            <button className="btn btn-primary block" disabled={!agree} onClick={() => { pay(p.id, plan, amount, method); router.push(`/pay/done/${p.id}`); }}>
+              {won(amount)} 결제하기
+            </button>
+          </div>
           <div className="notice warn small">지금은 테스트 결제예요. 실제 돈이 나가지 않아요.</div>
           <Link href="/terms" className="small muted">환불 규정 보기</Link>
         </section>

@@ -14,7 +14,15 @@ function RecordsInner() {
   const initial = (params.get("cat") as Category | null) ?? null;
   const [cat, setCat] = useState<Category | null>(initial);
   const { data } = useStore();
-  const list = data.records.filter((r) => !cat || r.category === cat);
+  const list = data.records.filter((r) => !cat || r.category === cat).slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  // 월별로 묶기 (기록 시안처럼 "2026년 12월")
+  const groups: [string, typeof list][] = [];
+  for (const r of list) {
+    const d = new Date(r.createdAt);
+    const key = `${d.getFullYear()}년 ${d.getMonth() + 1}월`;
+    const g = groups.find(([k]) => k === key);
+    if (g) g[1].push(r); else groups.push([key, [r]]);
+  }
 
   return (
     <>
@@ -36,8 +44,12 @@ function RecordsInner() {
         {list.length === 0 ? (
           <Empty icon="doc" title="이 카테고리에는 아직 기록이 없어요" action={<Link href="/record" className="btn btn-light sm">기록하기</Link>} />
         ) : (
-          <div className="divided">
-            {list.map((r) => (
+          <div className="stack" style={{ ["--gap" as string]: "4px" }}>
+            {groups.map(([month, items]) => (
+              <div key={month}>
+                <div className="t-cap muted" style={{ fontWeight: 600, padding: "14px 2px 2px" }}>{month}</div>
+                <div className="divided">
+            {items.map((r) => (
               <Link key={r.id} href={`/records/${r.id}`} className="row" style={{ textDecoration: "none", color: "var(--d)", padding: "14px 2px", flexWrap: "nowrap" }}>
                 {r.photo ? (
                   <img src={r.photo} alt="" style={{ width: 56, height: 56, borderRadius: 12, objectFit: "cover", flexShrink: 0 }} />
@@ -54,6 +66,9 @@ function RecordsInner() {
                 </div>
                 <Icon name="right" size={18} color="#C4C7D4" />
               </Link>
+            ))}
+                </div>
+              </div>
             ))}
           </div>
         )}

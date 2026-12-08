@@ -5,7 +5,7 @@
  * 빌드: npm run preview:build → preview/out
  */
 import { createRoot } from "react-dom/client";
-import { useCallback, useEffect, useMemo, useState, type ComponentType } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { NavContext, type Nav } from "./shims/router";
 import { StoreProvider } from "@/lib/store";
 import AppShell from "@/components/AppShell";
@@ -131,9 +131,11 @@ function PreviewApp() {
       go(href, "push");
     };
     document.addEventListener("click", onClick);
+    const onMsg = (e: MessageEvent) => { if (e.source === window.parent && e.data?.type === "preview-go") go(String(e.data.path), "push"); };
+    window.addEventListener("message", onMsg);
     const onToast = (e: Event) => setMsg({ t: (e as CustomEvent).detail, n: Date.now() });
     window.addEventListener("preview-toast", onToast);
-    return () => { document.removeEventListener("click", onClick); window.removeEventListener("preview-toast", onToast); };
+    return () => { document.removeEventListener("click", onClick); window.removeEventListener("preview-toast", onToast); window.removeEventListener("message", onMsg); };
   }, [go]);
 
   let body;
@@ -151,8 +153,15 @@ function PreviewApp() {
 /* ---- 바깥 화면: 웹/앱 전환 ----
  * 같은 index.html 을 iframe 으로 열어(#inner) 폭을 고정하면, 앱의 반응형(900px 기준)이 그 폭대로 동작해요.
  * 두 화면은 같은 저장소를 써서 기록이 이어지고, 보던 화면도 그대로 따라가요. */
-const SIZES = { web: { w: 1440, h: 900 }, app: { w: 390, h: 844 } };
+const SIZES = { web: { w: 1920, h: 1080 }, app: { w: 390, h: 844 } };
 type Mode = keyof typeof SIZES;
+const SCREENS: [string, [string, string][]][] = [
+  ["시작", [["/", "랜딩페이지"], ["/welcome", "앱 소개"], ["/login", "로그인"], ["/login/password", "비밀번호 찾기"], ["/terms", "약관 동의"]]],
+  ["가입", [["/onboarding/role", "직군 선택"], ["/onboarding/import", "이력서 가져오기"], ["/onboarding/review", "가져온 경력 확인"]]],
+  ["기록", [["/home", "홈"], ["/record", "이번 주 기록"], ["/records", "내 기록"], ["/records/r1", "기록 상세"], ["/search", "검색"], ["/filter", "필터"], ["/notifications", "알림"]]],
+  ["포트폴리오", [["/match", "공고 매칭"], ["/jobs", "분석한 공고"], ["/portfolios", "내 포트폴리오"]]],
+  ["내 정보", [["/profile", "내 정보"], ["/settings", "설정"], ["/settings/profile", "프로필 수정"], ["/settings/payments", "결제 내역"], ["/settings/integrations", "연동 관리"], ["/settings/privacy", "개인정보 및 보안"], ["/settings/export", "데이터 내보내기"], ["/settings/delete", "계정 삭제"], ["/reports", "리포트"]]],
+];
 
 function Viewer() {
   const [mode, setMode] = useState<Mode>(() => {
@@ -160,6 +169,7 @@ function Viewer() {
     return window.innerWidth < 700 ? "app" : "web";
   });
   const [box, setBox] = useState({ w: window.innerWidth, h: window.innerHeight - 56 });
+  const frameRef = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
     const on = () => setBox({ w: window.innerWidth, h: window.innerHeight - 56 });
     window.addEventListener("resize", on);
@@ -189,7 +199,14 @@ function Viewer() {
             </button>
           ))}
         </div>
-        <span className="t-cap muted" style={{ whiteSpace: "nowrap", minWidth: narrow ? 0 : 120, textAlign: "right" }}>{narrow ? "" : `${size.w} × ${size.h}`}</span>
+        <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          {!narrow && <span className="t-cap muted" style={{ whiteSpace: "nowrap" }}>{size.w} × {size.h}</span>}
+          <select aria-label="화면 바로 가기" value="" onChange={(e) => { const v = e.target.value; if (v) frameRef.current?.contentWindow?.postMessage({ type: "preview-go", path: v }, "*"); }}
+            style={{ height: 34, borderRadius: 8, border: "1px solid var(--line)", background: "#fff", fontSize: 13, padding: "0 8px", maxWidth: narrow ? 92 : 180, color: "var(--text)" }}>
+            <option value="">화면 목록</option>
+            {SCREENS.map(([g, items]) => <optgroup key={g} label={g}>{items.map(([path, label]) => <option key={path} value={path}>{label}</option>)}</optgroup>)}
+          </select>
+        </label>
       </div>
       <div style={{ flex: 1, minHeight: 0, display: "flex", alignItems: bare ? "stretch" : "center", justifyContent: "center", overflow: "hidden" }}>
         <div style={{ width: (frameW + (bare || mode === "web" ? 0 : 24)) * scale, height: (frameH + (bare || mode === "web" ? 0 : 24)) * scale, flexShrink: 0 }}>
@@ -199,7 +216,7 @@ function Viewer() {
               ? { background: "#111", borderRadius: 54, padding: 12, boxShadow: "0 30px 60px -20px rgba(30,27,75,.45)" }
               : { borderRadius: 10, overflow: "hidden", boxShadow: "0 24px 50px -20px rgba(30,27,75,.35)" }),
           }}>
-            <iframe key={mode} title={mode === "web" ? "웹 화면" : "앱 화면"} src="index.html#inner"
+            <iframe ref={frameRef} key={mode} title={mode === "web" ? "웹 화면" : "앱 화면"} src="index.html#inner"
               style={{ width: frameW, height: frameH, border: 0, display: "block", background: "#F5F6FA", borderRadius: bare ? 0 : mode === "app" ? 42 : 0 }} />
           </div>
         </div>
