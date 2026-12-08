@@ -8,13 +8,14 @@ import { Icon, Icon3D, PageHeader } from "@/components/ui";
 
 export default function SharePage() {
   const { id } = useParams<{ id: string }>();
-  const { data } = useStore();
+  const { data, upsertPortfolio } = useStore();
   const p = data.portfolios.find((x) => x.id === id);
   const [copied, setCopied] = useState(false);
-  const [isPublic, setPublic] = useState(true);
+  const isPublic = p?.isPublic !== false;
+  const setPublic = (v: boolean) => { if (p) upsertPortfolio({ ...p, isPublic: v }); };
   // 서버와 첫 화면이 같아야 해서, 주소는 화면이 뜬 뒤에 채워요
   const [link, setLink] = useState("");
-  useEffect(() => { setLink(`${process.env.NEXT_PUBLIC_SITE_URL || window.location.origin}/portfolios/${id}`); }, [id]);
+  useEffect(() => { setLink(`${process.env.NEXT_PUBLIC_SITE_URL || window.location.origin}/p/${id}`); }, [id]);
 
   return (
     <>
@@ -29,10 +30,11 @@ export default function SharePage() {
           </button>
         </div>
         <label className="row between" style={{ fontSize: 13, cursor: "pointer" }}>
-          <span>링크가 있는 사람만 보기</span>
+          <span>링크로 공개하기</span>
           <input type="checkbox" checked={isPublic} onChange={(e) => setPublic(e.target.checked)} style={{ width: 22, height: 22, accentColor: "var(--p)" }} />
         </label>
-        <span className="small muted">링크를 받은 사람은 로그인 없이 포트폴리오를 볼 수 있어요. (정식 출시 후 열려요)</span>
+        <span className="small muted">{isPublic ? "링크를 받은 사람은 로그인 없이 볼 수 있어요." : "공개를 껐어요. 링크로 열면 볼 수 없다고 나와요."}</span>
+        {isPublic && <Link href={`/p/${id}`} className="btn btn-secondary sm" style={{ alignSelf: "flex-start" }}><Icon name="share" size={14} />공개 화면 미리 보기</Link>}
       </section>
       <section className="card row" style={{ flexWrap: "nowrap" }}>
         <Icon3D name="doc" size={40} />

@@ -59,6 +59,10 @@ export interface Portfolio {
   template: "케이스 스터디" | "심플" | "원페이지";
   paid: boolean;
   cover?: string;
+  /** 민감 정보 가림 (금액·연락처 자동, 고객사명 등은 직접 입력) */
+  redact?: { on: boolean; words: string[] };
+  /** 링크가 있는 사람에게 공개 */
+  isPublic?: boolean;
   createdAt: string;
 }
 

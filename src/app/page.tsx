@@ -1,6 +1,7 @@
 import Link from "next/link";
 import WaitlistForm from "@/components/WaitlistForm";
 import { Icon, Icon3D, Logo } from "@/components/ui";
+import { COMPANY, companyLines } from "@/lib/company";
 
 const W: React.CSSProperties = { maxWidth: 1160, margin: "0 auto", padding: "0 24px", width: "100%" };
 
@@ -134,10 +135,17 @@ export default function Landing() {
         </div>
       </section>
 
-      <footer style={{ borderTop: "1px solid var(--line)", padding: "28px 0 40px" }}>
-        <div className="row between small muted" style={W}>
-          <span>© 2026 핏폴리오</span>
-          <span className="row" style={{ ["--gap" as string]: "18px" }}><Link href="/terms" style={{ color: "inherit" }}>약관 및 정책</Link><Link href="/login" style={{ color: "inherit" }}>로그인</Link></span>
+      <footer style={{ borderTop: "1px solid var(--line)", padding: "28px 0 40px", background: "#fff" }}>
+        <div className="stack small muted" style={{ ...W, ["--gap" as string]: "14px" }}>
+          <div className="row" style={{ ["--gap" as string]: "18px" }}>
+            <Link href="/terms" style={{ color: "inherit" }}>이용약관</Link>
+            <Link href="/terms?tab=privacy" style={{ color: "var(--text)", fontWeight: 700 }}>개인정보처리방침</Link>
+            <Link href="/login" style={{ color: "inherit" }}>로그인</Link>
+          </div>
+          <div className="row" style={{ ["--gap" as string]: "4px 14px", fontSize: 12 }}>
+            {companyLines().map(([k, v]) => <span key={k}>{k} {v}</span>)}
+          </div>
+          <span style={{ fontSize: 12 }}>© 2026 {COMPANY.name}</span>
         </div>
       </footer>
     </div>

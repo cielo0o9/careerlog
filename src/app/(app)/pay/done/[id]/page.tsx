@@ -13,7 +13,7 @@ export default function PayDonePage() {
   const [copied, setCopied] = useState(false);
   // 서버와 첫 화면이 같아야 해서, 주소는 화면이 뜬 뒤에 채워요
   const [link, setLink] = useState("");
-  useEffect(() => { setLink(`${process.env.NEXT_PUBLIC_SITE_URL || window.location.origin}/portfolios/${id}`); }, [id]);
+  useEffect(() => { setLink(`${process.env.NEXT_PUBLIC_SITE_URL || window.location.origin}/p/${id}`); }, [id]);
 
   return (
     <div className="stack" style={{ maxWidth: 640, width: "100%", margin: "0 auto", ["--gap" as string]: "18px" }}>
@@ -44,7 +44,7 @@ export default function PayDonePage() {
           </button>
           <Link href={`/share/${id}`} className="btn btn-secondary sm"><Icon name="share" size={16} />PDF·공유</Link>
         </div>
-        <span className="small muted">링크를 받은 사람은 로그인 없이 볼 수 있어요. (정식 출시 후 열려요)</span>
+        <span className="small muted">링크를 받은 사람은 로그인 없이 볼 수 있어요.</span>
       </section>
       <div className="row">
         <Link href="/portfolios" className="btn btn-primary grow">내 포트폴리오 보기</Link>

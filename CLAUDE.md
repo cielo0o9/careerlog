@@ -29,7 +29,7 @@
    - 로그인 전에는 지금처럼 localStorage, 로그인 후에는 Supabase
    - 테이블 컬럼은 snake_case, 앱 타입은 camelCase 이므로 변환 함수를 둘 것
 4. `(app)` 레이아웃에 로그인 확인을 넣어 비로그인 시 `/login` 으로 보내기
-5. 공개 링크: `/p/[id]` 페이지를 만들고 `is_public and paid` 인 포트폴리오만 보여주기
+5. 공개 링크: `/p/[id]` 화면은 만들어 둠(지금은 이 기기 데이터에서 찾음). Supabase에서 `is_public and paid` 인 포트폴리오를 읽도록 바꾸기
 
 ## 다음 작업 2: 결제 연결 (사업자등록·통신판매업 신고 후)
 - 결제 대행사: KG이니시스 (국내 점유율 1위, 가장 많이 쓰는 표준). 카카오페이·네이버페이·토스페이 등 간편결제도 이니시스 계약으로 함께 신청
@@ -41,8 +41,10 @@
 
 ## 다음 작업 3: 품질
 - PDF: 지금은 `window.print()` + 인쇄 CSS. 필요하면 서버 PDF 생성으로 교체
-- 템플릿 3종(케이스 스터디·심플·원페이지) 디자인 분리
-- 주간 기록 알림(이메일), 민감 정보 자동 가림
+- 템플릿 3종은 `src/components/PortfolioDoc.tsx` (미리보기·공개 페이지·PDF 공용)
+- 민감 정보 가림: `src/lib/redact.ts` (금액·연락처 자동, 고객사명 등은 사용자가 입력)
+- 사업자 정보: `src/lib/company.ts` 를 채우면 사이트 하단·약관에 표시
+- 남은 것: 주간 기록 알림(이메일)
 
 ## 미리보기 (Claude 안에서 보기)
 - `npm run preview:build` → `preview/out` (index.html, app.js, photos/)

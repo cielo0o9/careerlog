@@ -41,6 +41,7 @@ import Search from "@/app/(app)/search/page";
 import Notifications from "@/app/(app)/notifications/page";
 import Filter from "@/app/(app)/filter/page";
 import Share from "@/app/(app)/share/[id]/page";
+import PublicPf from "@/app/p/[id]/page";
 
 import * as apiOrganize from "@/app/api/ai/organize/route";
 import * as apiJob from "@/app/api/ai/job/route";
@@ -52,7 +53,7 @@ type Route = { pattern: string; C: ComponentType; app?: boolean };
 const ROUTES: Route[] = [
   { pattern: "/", C: Landing }, { pattern: "/login", C: Login }, { pattern: "/login/password", C: LoginPassword },
   { pattern: "/terms", C: Terms }, { pattern: "/welcome", C: Welcome },
-  { pattern: "/onboarding/role", C: OnRole }, { pattern: "/onboarding/import", C: OnImport }, { pattern: "/onboarding/review", C: OnReview },
+  { pattern: "/onboarding/role", C: OnRole }, { pattern: "/onboarding/import", C: OnImport }, { pattern: "/onboarding/review", C: OnReview }, { pattern: "/p/:id", C: PublicPf },
   ...([
     ["/home", Home], ["/record", Record], ["/records", Records], ["/records/:id", RecordDetail], ["/match", Match], ["/jobs", Jobs],
     ["/portfolios", Portfolios], ["/portfolios/:id", Preview], ["/pay/:id", Pay], ["/pay/done/:id", PayDone], ["/profile", Profile],
