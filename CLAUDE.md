@@ -1,4 +1,4 @@
-# CLAUDE.md — 커리로그 개발 안내 (Claude Code용)
+# CLAUDE.md — 핏폴리오 개발 안내 (Claude Code용)
 
 이 파일은 Claude Code가 이 프로젝트를 이어서 개발할 때 읽는 안내서입니다.
 

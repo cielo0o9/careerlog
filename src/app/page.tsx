@@ -45,7 +45,7 @@ export default function Landing() {
             <span className="row small" style={{ alignSelf: "flex-start", background: "#fff", border: "1px solid var(--line)", borderRadius: 999, padding: "8px 14px", fontWeight: 600, color: "var(--p)", ["--gap" as string]: "6px" }}>
               <Icon name="spark" size={16} />12월 31일 출시 · 지금 사전 신청 중
             </span>
-            <h1 style={{ fontSize: "clamp(38px, 5.2vw, 60px)", fontWeight: 700, lineHeight: 1.2, letterSpacing: -1.5 }}>기록만 하세요.<br />포트폴리오는<br /><span style={{ color: "var(--p)" }}>커리로그</span>가.</h1>
+            <h1 style={{ fontSize: "clamp(38px, 5.2vw, 60px)", fontWeight: 700, lineHeight: 1.2, letterSpacing: -1.5 }}>기록만 하세요.<br />포트폴리오는<br /><span style={{ color: "var(--p)" }}>핏폴리오</span>가.</h1>
             <p style={{ fontSize: 19, lineHeight: 1.65, color: "#4B5563" }}>AI 질문에 답하면 경력이 성과 중심으로 정리되고, 공고 하나만 넣으면 맞춤 포트폴리오가 완성돼요.</p>
             <WaitlistForm />
             <span className="small muted">사전 신청하면 첫 포트폴리오 1건 무료 · <Link href="/welcome" style={{ fontWeight: 600 }}>앱 미리 써보기</Link></span>
@@ -126,7 +126,7 @@ export default function Landing() {
         <div style={W}>
           <div className="row between" style={{ borderRadius: 32, background: "linear-gradient(120deg,#4F46E5,#6D5BF5 60%,#8B7CFF)", padding: "clamp(32px,6vw,60px)", ["--gap" as string]: "28px" }}>
             <div className="stack" style={{ flex: "1 1 360px", color: "#fff", ["--gap" as string]: "12px" }}>
-              <h2 style={{ fontSize: "clamp(26px, 3.6vw, 40px)", fontWeight: 700, lineHeight: 1.3 }}>다음 지원서는<br />커리로그로 준비하세요</h2>
+              <h2 style={{ fontSize: "clamp(26px, 3.6vw, 40px)", fontWeight: 700, lineHeight: 1.3 }}>다음 지원서는<br />핏폴리오로 준비하세요</h2>
               <p style={{ opacity: 0.88 }}>출시 소식을 가장 먼저 알려드릴게요.</p>
             </div>
             <div style={{ flex: "1 1 360px" }}><WaitlistForm dark /></div>
@@ -136,7 +136,7 @@ export default function Landing() {
 
       <footer style={{ borderTop: "1px solid var(--line)", padding: "28px 0 40px" }}>
         <div className="row between small muted" style={W}>
-          <span>© 2026 커리로그</span>
+          <span>© 2026 핏폴리오</span>
           <span className="row" style={{ ["--gap" as string]: "18px" }}><Link href="/terms" style={{ color: "inherit" }}>약관 및 정책</Link><Link href="/login" style={{ color: "inherit" }}>로그인</Link></span>
         </div>
       </footer>

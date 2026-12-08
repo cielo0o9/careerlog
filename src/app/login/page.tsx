@@ -30,15 +30,15 @@ export default function LoginPage() {
           <Icon3D name="spark" size={30} />문제 · 행동 · 성과
         </div>
         <div className="stack" style={{ position: "absolute", left: 40, right: 40, bottom: 48, color: "#fff", ["--gap" as string]: "12px" }}>
-          <h1 style={{ fontSize: "clamp(28px, 3.4vw, 42px)", fontWeight: 700, lineHeight: 1.25, letterSpacing: -1 }}>기록만 하세요.<br />포트폴리오는 커리로그가.</h1>
+          <h1 style={{ fontSize: "clamp(28px, 3.4vw, 42px)", fontWeight: 700, lineHeight: 1.25, letterSpacing: -1 }}>기록만 하세요.<br />포트폴리오는 핏폴리오가.</h1>
           <p style={{ opacity: 0.88 }}>AI 질문에 답하면 경력이 정리되고, 공고 하나면 맞춤 포트폴리오가 완성돼요.</p>
         </div>
       </div>
       <div style={{ flex: "1 1 420px", display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 20px" }}>
         <div className="stack" style={{ width: "100%", maxWidth: 400, ["--gap" as string]: "12px" }}>
           <Mark size={40} />
-          <h2 style={{ fontSize: 22, fontWeight: 700, marginTop: 8 }}>커리로그 시작하기</h2>
-          <Link href="/welcome" className="small mobile-block" style={{ fontWeight: 600, textDecoration: "none" }}>처음이세요? 커리로그 소개 보기</Link>
+          <h2 style={{ fontSize: 22, fontWeight: 700, marginTop: 8 }}>핏폴리오 시작하기</h2>
+          <Link href="/welcome" className="small mobile-block" style={{ fontWeight: 600, textDecoration: "none" }}>처음이세요? 핏폴리오 소개 보기</Link>
           <p className="muted" style={{ marginBottom: 8 }}>경력 기록부터 맞춤 포트폴리오까지 한 곳에서</p>
           <button className="btn btn-kakao block" onClick={login}>카카오로 계속하기</button>
           <button className="btn btn-secondary block" onClick={login}>Google로 계속하기</button>

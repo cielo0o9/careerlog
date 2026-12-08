@@ -19,7 +19,7 @@ export default function WelcomePage() {
           {float({ right: 24, bottom: 0 }, "folder", "포트폴리오 완성")}
         </div>
         <div className="stack" style={{ ["--gap" as string]: "12px" }}>
-          <h1 style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.35, letterSpacing: -0.5 }}>기록만 하세요.<br />포트폴리오는 <span style={{ color: "var(--p)" }}>커리로그</span>가.</h1>
+          <h1 style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.35, letterSpacing: -0.5 }}>기록만 하세요.<br />포트폴리오는 <span style={{ color: "var(--p)" }}>핏폴리오</span>가.</h1>
           <p className="muted" style={{ lineHeight: 1.6 }}>AI 질문에 답하면 경력이 정리되고, 공고 하나만 넣으면 맞춤 포트폴리오가 완성돼요.</p>
         </div>
         <div className="row" style={{ ["--gap" as string]: "6px" }}>

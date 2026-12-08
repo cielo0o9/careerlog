@@ -23,7 +23,7 @@ export default function SettingsPage() {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "커리로그_내데이터.json";
+    a.download = "핏폴리오_내데이터.json";
     a.click();
   }
 

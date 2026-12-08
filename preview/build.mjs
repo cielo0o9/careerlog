@@ -45,8 +45,8 @@ writeFileSync(`${out}/index.html`, `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>커리로그 미리보기</title>
-<meta name="claude:search" content="커리로그 앱을 바로 눌러볼 수 있는 미리보기예요. AI 질문에 답하며 경력을 기록하고, 채용공고를 넣어 맞춤 포트폴리오를 만드는 흐름을 체험해요. 인디고와 남색의 깔끔한 모바일 앱 화면이고, 넓은 화면에서는 사이드바가 있는 웹 앱으로 보여요.">
+<title>핏폴리오 미리보기</title>
+<meta name="claude:search" content="핏폴리오 앱을 바로 눌러볼 수 있는 미리보기예요. AI 질문에 답하며 경력을 기록하고, 채용공고를 넣어 맞춤 포트폴리오를 만드는 흐름을 체험해요. 인디고와 남색의 깔끔한 모바일 앱 화면이고, 넓은 화면에서는 사이드바가 있는 웹 앱으로 보여요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 ${css}

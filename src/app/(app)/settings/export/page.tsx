@@ -16,7 +16,7 @@ export default function ExportPage() {
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "커리로그_기록_전체.json";
+      a.download = "핏폴리오_기록_전체.json";
       a.click();
     }
     setDone(true);
@@ -39,7 +39,7 @@ export default function ExportPage() {
       <Opt k="pdf" title="PDF" sub="읽기 좋은 문서 형태 (인쇄 창에서 PDF로 저장)" />
       <section className="card row" style={{ flexWrap: "nowrap" }}>
         <Icon3D name="doc" size={38} />
-        <span className="grow stack" style={{ ["--gap" as string]: "3px" }}><b>커리로그_기록_전체</b><span className="small muted">기록 {data.records.length}개 · 포트폴리오 {data.portfolios.length}개</span></span>
+        <span className="grow stack" style={{ ["--gap" as string]: "3px" }}><b>핏폴리오_기록_전체</b><span className="small muted">기록 {data.records.length}개 · 포트폴리오 {data.portfolios.length}개</span></span>
         {done && <Icon name="check" size={20} color="#10B981" stroke={3} />}
       </section>
       <button className="btn btn-primary block" onClick={download}>다운로드</button>

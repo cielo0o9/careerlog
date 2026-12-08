@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   let fetched = false;
   if (/^https?:\/\//.test(text)) {
     try {
-      const res = await fetch(text, { headers: { "User-Agent": "Mozilla/5.0 CareerLog" }, signal: AbortSignal.timeout(8000) });
+      const res = await fetch(text, { headers: { "User-Agent": "Mozilla/5.0 Fitfolio" }, signal: AbortSignal.timeout(8000) });
       const html = await res.text();
       const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
       if (body.length > 200) {

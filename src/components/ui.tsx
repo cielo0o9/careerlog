@@ -61,10 +61,10 @@ export function Mark({ size = 28, mono }: { size?: number; mono?: "white" }) {
 
 export function Logo({ size = 26, href = "/" }: { size?: number; href?: string }) {
   return (
-    <Link href={href} aria-label="커리로그 홈" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+    <Link href={href} aria-label="핏폴리오 홈" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
       <Mark size={size} />
       <span style={{ fontWeight: 700, fontSize: size * 0.8, letterSpacing: "-0.03em", color: "var(--d)" }}>
-        Career<span style={{ color: "var(--p)" }}>Log</span>
+        <span style={{ color: "var(--p)" }}>Fit</span>folio
       </span>
     </Link>
   );
