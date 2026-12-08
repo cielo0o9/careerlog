@@ -7,11 +7,11 @@ import { useStore } from "@/lib/store";
 import { PRICES } from "@/lib/types";
 import { Empty, Icon, PageHeader, won } from "@/components/ui";
 
-const METHODS = ["카카오페이", "토스페이", "신용·체크카드"];
+const METHODS = ["카카오페이", "네이버페이", "토스페이", "신용·체크카드"];
 
 /**
  * 결제 화면. 지금은 테스트 결제(바로 완료)로 동작합니다.
- * 토스페이먼츠 연결 방법은 CLAUDE.md의 "결제 연결" 참고.
+ * KG이니시스(포트원 연동) 연결 방법은 CLAUDE.md의 "결제 연결" 참고.
  */
 export default function PayPage() {
   const { id } = useParams<{ id: string }>();

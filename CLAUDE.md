@@ -31,10 +31,13 @@
 4. `(app)` 레이아웃에 로그인 확인을 넣어 비로그인 시 `/login` 으로 보내기
 5. 공개 링크: `/p/[id]` 페이지를 만들고 `is_public and paid` 인 포트폴리오만 보여주기
 
-## 다음 작업 2: 결제 연결 (사업자등록 후)
-- 토스페이먼츠 결제위젯 사용. `src/app/(app)/pay/[id]/page.tsx` 의 `pay()` 호출 부분을 결제 요청으로 교체
-- 승인은 반드시 서버 라우트(`/api/pay/confirm`)에서 `TOSS_SECRET_KEY` 로 처리하고, 성공 시 `payments` 에 기록하고 `profiles.credits` 와 `portfolios.paid` 를 갱신
+## 다음 작업 2: 결제 연결 (사업자등록·통신판매업 신고 후)
+- 결제 대행사: KG이니시스 (국내 점유율 1위, 가장 많이 쓰는 표준). 카카오페이·네이버페이·토스페이 등 간편결제도 이니시스 계약으로 함께 신청
+- 연동: 포트원(PortOne) V2 브라우저 SDK `@portone/browser-sdk` 로 이니시스 채널을 호출. 나중에 대행사를 바꿔도 코드 수정 최소
+- `src/app/(app)/pay/[id]/page.tsx` 의 `pay()` 호출 부분을 `PortOne.requestPayment({ storeId, channelKey, paymentId, orderName, totalAmount, currency: "KRW", payMethod })` 로 교체. 결제수단 버튼(카카오페이·네이버페이·토스페이·카드)은 payMethod/easyPay 값으로 매핑
+- 승인 확인은 반드시 서버 라우트(`/api/pay/confirm`)에서 `PORTONE_API_SECRET` 으로 결제 단건 조회 후 금액 검증, 성공 시 `payments` 기록·`profiles.credits`·`portfolios.paid` 갱신
 - 금액은 클라이언트 값을 믿지 말고 서버에서 plan 으로 다시 계산
+- 웹훅(`/api/pay/webhook`)도 받아서 창을 닫아버린 결제도 놓치지 않기
 
 ## 다음 작업 3: 품질
 - PDF: 지금은 `window.print()` + 인쇄 CSS. 필요하면 서버 PDF 생성으로 교체
