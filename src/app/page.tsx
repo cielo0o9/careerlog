@@ -145,7 +145,7 @@ export default function Landing() {
           <div className="row" style={{ ["--gap" as string]: "4px 14px", fontSize: 12 }}>
             {companyLines().map(([k, v]) => <span key={k}>{k} {v}</span>)}
           </div>
-          <span style={{ fontSize: 12 }}>© 2026 {COMPANY.name}</span>
+          <span style={{ fontSize: 12 }}>© 2026 {COMPANY.name || COMPANY.brand}</span>
         </div>
       </footer>
     </div>
