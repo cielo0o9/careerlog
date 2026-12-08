@@ -20,31 +20,23 @@
 - 새 화면은 PC(1440)와 모바일(390) 둘 다 확인
 - 기능을 더하기 전에 기획 문서의 "새 기능 점검 순서"를 따를 것
 
-## 다음 작업 1: Supabase 연결
-1. `supabase/schema.sql` 이 실행되어 있는지 확인
-2. 로그인: `src/app/login/page.tsx` 의 `login()` 을 Supabase Auth 로 교체
-   - 이메일: `supabase().auth.signInWithOtp({ email })` 또는 비밀번호 방식
-   - 카카오·구글: Supabase > Authentication > Providers 에서 설정 후 `signInWithOAuth`
-3. 데이터: `src/lib/store.tsx` 의 load/save 를 Supabase 테이블 읽기·쓰기로 교체
-   - 로그인 전에는 지금처럼 localStorage, 로그인 후에는 Supabase
-   - 테이블 컬럼은 snake_case, 앱 타입은 camelCase 이므로 변환 함수를 둘 것
-4. `(app)` 레이아웃에 로그인 확인을 넣어 비로그인 시 `/login` 으로 보내기
-5. 공개 링크: `/p/[id]` 화면은 만들어 둠(지금은 이 기기 데이터에서 찾음). Supabase에서 `is_public and paid` 인 포트폴리오를 읽도록 바꾸기
-
-## 다음 작업 2: 결제 연결 (사업자등록·통신판매업 신고 후)
-- 결제 대행사: KG이니시스 (국내 점유율 1위, 가장 많이 쓰는 표준). 카카오페이·네이버페이·토스페이 등 간편결제도 이니시스 계약으로 함께 신청
-- 연동: 포트원(PortOne) V2 브라우저 SDK `@portone/browser-sdk` 로 이니시스 채널을 호출. 나중에 대행사를 바꿔도 코드 수정 최소
-- `src/app/(app)/pay/[id]/page.tsx` 의 `pay()` 호출 부분을 `PortOne.requestPayment({ storeId, channelKey, paymentId, orderName, totalAmount, currency: "KRW", payMethod })` 로 교체. 결제수단 버튼(카카오페이·네이버페이·토스페이·카드)은 payMethod/easyPay 값으로 매핑
-- 승인 확인은 반드시 서버 라우트(`/api/pay/confirm`)에서 `PORTONE_API_SECRET` 으로 결제 단건 조회 후 금액 검증, 성공 시 `payments` 기록·`profiles.credits`·`portfolios.paid` 갱신
-- 금액은 클라이언트 값을 믿지 말고 서버에서 plan 으로 다시 계산
-- 웹훅(`/api/pay/webhook`)도 받아서 창을 닫아버린 결제도 놓치지 않기
+## 계정·결제 연결 (코드 완료, 키만 넣으면 켜짐)
+- 설정 순서와 화면별 안내는 Claude Docs "핏폴리오 출시 설정 가이드" 참고. 환경 변수 목록은 `.env.example`
+- 로그인: `src/lib/auth.ts` (카카오·구글 OAuth, 이메일 로그인/가입, 비밀번호 재설정) → 돌아오는 곳 `/auth/callback`, 재설정 `/login/reset`
+- 데이터: `src/lib/store.tsx` + `src/lib/sync.ts`. Supabase 키가 없으면 localStorage, 있으면 로그인 후 계정 저장. 첫 로그인 때 이 기기 기록을 계정으로 옮김
+- 로그인 확인: `AppShell` 이 계정 저장 모드에서 비로그인이면 `/login` 으로 보냄
+- 공개 링크 `/p/[id]`: DB 함수 `public_portfolio()` 로 읽음 (결제·공개인 것만)
+- 크레딧·결제 여부는 사용자가 못 바꿈(트리거). 서버 함수 `apply_payment`, `use_credit` 로만 변경
+- 결제: `src/app/(app)/pay/[id]` → 포트원 결제창 → `/api/pay/confirm` 이 포트원에 재조회해 금액 확인 후 반영. `/api/pay/webhook` 도 같은 방식. 포트원 키가 없고 Supabase도 없으면 테스트 결제, Supabase만 있으면 결제 막음
+- AI 사용량: `src/lib/rate-limit.ts` (하루 AI_DAILY_LIMIT회, 접속 주소 기준)
+- 주간 메일: `vercel.json` 크론 → `/api/cron/weekly` (Resend). 수신 거부 `/api/mail/unsubscribe`
+- 계정 삭제: `/api/account/delete` (service role 로 auth 사용자 삭제 → 기록 cascade)
 
 ## 다음 작업 3: 품질
 - PDF: 지금은 `window.print()` + 인쇄 CSS. 필요하면 서버 PDF 생성으로 교체
 - 템플릿 3종은 `src/components/PortfolioDoc.tsx` (미리보기·공개 페이지·PDF 공용)
 - 민감 정보 가림: `src/lib/redact.ts` (금액·연락처 자동, 고객사명 등은 사용자가 입력)
 - 사업자 정보: `src/lib/company.ts` 를 채우면 사이트 하단·약관에 표시
-- 남은 것: 주간 기록 알림(이메일)
 
 ## 미리보기 (Claude 안에서 보기)
 - `npm run preview:build` → `preview/out` (index.html, app.js, photos/)

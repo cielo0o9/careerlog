@@ -51,6 +51,11 @@ export default function RecordPage() {
   async function organize(all: string[]) {
     setLoading(true);
     const res = await fetch("/api/ai/organize", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ role: data.profile.role, answers: all }) });
+    if (!res.ok) {
+      setLoading(false);
+      flash(res.status === 429 ? "오늘 AI 사용 횟수를 다 썼어요" : "정리하지 못했어요. 다시 보내주세요");
+      return;
+    }
     const out = (await res.json()) as Result;
     setLoading(false);
     if (out.missing?.includes("성과 수치") && out.follow_up_question && !askedFollowUp) {

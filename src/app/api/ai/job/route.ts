@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { aiLimit, clip } from "@/lib/rate-limit";
 import { PROMPT_JOB } from "@/lib/prompts";
 import { askClaudeJSON, mockJob } from "@/lib/ai-server";
 
@@ -6,8 +7,10 @@ type JobOut = ReturnType<typeof mockJob>;
 
 /** 공고 링크 또는 본문을 받아 요구 역량을 뽑아요. 링크는 서버에서 본문을 읽어봅니다. */
 export async function POST(req: Request) {
+  const limited = aiLimit(req);
+  if (limited) return limited;
   const { input = "" } = (await req.json()) as { input?: string };
-  let text = input.trim();
+  let text = clip(input.trim(), 15000);
   let fetched = false;
   if (/^https?:\/\//.test(text)) {
     try {

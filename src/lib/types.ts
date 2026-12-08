@@ -92,6 +92,8 @@ export interface AppData {
   payments: Payment[];
   credits: number; // 남은 포트폴리오 이용권
   notices: Notice[];
+  /** 주간 기록 알림 메일 받기 */
+  weeklyMail?: boolean;
 }
 
 /** 기록하기(질문형) 결과 — AI 프롬프트 1의 출력 */

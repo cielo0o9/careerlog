@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
-import { Avatar, Icon, Logo } from "./ui";
+import { Avatar, Icon, Logo, Typing } from "./ui";
 import { useStore } from "@/lib/store";
+import { useEffect } from "react";
 
 const NAV = [
   { href: "/home", label: "홈", icon: "home", match: ["/home"] },
@@ -16,7 +17,11 @@ const NAV = [
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname() || "";
-  const { data } = useStore();
+  const router = useRouter();
+  const { data, cloud, session, ready, sync, signOut } = useStore();
+  // 계정 저장을 쓰는데 로그인하지 않았으면 로그인 화면으로
+  const needLogin = cloud && ready && !session;
+  useEffect(() => { if (needLogin) router.replace("/login"); }, [needLogin, router]);
   const unread = data.notices.some((n) => n.unread);
   // 화면마다 PC에서의 내용 폭: 한 줄 목록·설정은 좁게, 두 단 화면은 넓게
   const NARROW = ["/filter", "/share/", "/settings/", "/search", "/notifications", "/pay/done/", "/record"];
@@ -39,7 +44,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         </nav>
         <div className="stack" style={{ marginTop: "auto", ["--gap" as string]: "10px" }}>
           <Link href="/record" className="btn btn-primary block"><Icon name="plus" size={18} color="#fff" />이번 주 기록하기</Link>
-          <Link href="/login" className="small muted" style={{ padding: "8px 14px", textDecoration: "none" }}>로그아웃</Link>
+          <button className="small muted" style={{ padding: "8px 14px", textAlign: "left", background: "none", border: 0, cursor: "pointer", fontFamily: "inherit" }} onClick={async () => { await signOut(); router.push("/login"); }}>로그아웃</button>
         </div>
       </aside>
 
@@ -58,7 +63,11 @@ export default function AppShell({ children }: { children: ReactNode }) {
             </Link>
           </div>
         </header>
-        <main className={`content ${width}`}>{children}</main>
+        <main className={`content ${width}`}>
+          {needLogin || (session && sync === "loading" && !data.profile.loggedIn) ? (
+            <div className="center" style={{ padding: 80 }}><Typing /></div>
+          ) : children}
+        </main>
       </div>
 
       <nav className="bottomnav no-print" aria-label="하단 메뉴">

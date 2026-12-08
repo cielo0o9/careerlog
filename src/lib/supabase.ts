@@ -10,7 +10,8 @@ export function supabase(): SupabaseClient | null {
   if (client !== undefined) return client;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  client = url && key ? createClient(url, key) : null;
+  // pkce: 카카오·구글·메일 링크로 돌아오면 주소의 code 를 자동으로 로그인 정보로 바꿔요
+  client = url && key ? createClient(url, key, { auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } }) : null;
   return client;
 }
 

@@ -52,7 +52,7 @@ function RedactPanel({ p, texts, set }: { p: Portfolio; texts: string[]; set: (p
 export default function PreviewPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { data, ready, upsertPortfolio } = useStore();
+  const { data, ready, upsertPortfolio, useCredit } = useStore();
   const p = data.portfolios.find((x) => x.id === id);
   if (!ready) return null;
   if (!p) return <Empty icon="doc" title="포트폴리오를 찾을 수 없어요" action={<Link href="/portfolios" className="btn btn-light sm">내 포트폴리오</Link>} />;
@@ -62,13 +62,13 @@ export default function PreviewPage() {
   const set = (patch: Partial<Portfolio>) => upsertPortfolio({ ...p, ...patch });
   const texts = [p.headline, p.summary, ...p.keyMetrics.flatMap((m) => [m.value, m.label]), ...recs.flatMap((r) => [r.title, r.problem, r.action, r.result])];
   
-  function exportPdf() {
-    if (!exportable) { router.push(`/pay/${p!.id}`); return; }
-    if (!p!.paid) upsertPortfolio({ ...p!, paid: true }); // 남은 이용권 1개 사용
+  async function exportPdf() {
+    // 결제했거나 남은 이용권을 1개 써서 내보내요. 안 되면 결제 화면으로
+    if (!(await useCredit(p!.id))) { router.push(`/pay/${p!.id}`); return; }
     setTimeout(() => window.print(), 50);
   }
-  function share() {
-    router.push(exportable ? `/share/${p!.id}` : `/pay/${p!.id}`);
+  async function share() {
+    router.push((await useCredit(p!.id)) ? `/share/${p!.id}` : `/pay/${p!.id}`);
   }
   const status = p.paid ? "결제 완료 · PDF와 링크를 쓸 수 있어요" : data.credits > 0 ? `남은 이용권 ${data.credits}건으로 바로 내보낼 수 있어요` : `미리보기와 수정은 무료, 내보낼 때 ${won(PRICES.single)}`;
 

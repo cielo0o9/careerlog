@@ -16,3 +16,8 @@ export default class Anthropic {
 export function createClient() {
   return null;
 }
+
+// @portone/browser-sdk/v2 — 미리보기에서는 실제 결제창을 열지 않아요
+export async function requestPayment() {
+  return undefined;
+}

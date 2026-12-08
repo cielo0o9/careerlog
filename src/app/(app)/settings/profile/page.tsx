@@ -11,7 +11,7 @@ const STATUS = ["이직 준비 중", "취업 준비 중", "커리어 관리"];
 
 export default function ProfileEditPage() {
   const router = useRouter();
-  const { data, update } = useStore();
+  const { data, saveProfile } = useStore();
   const [pf, setPf] = useState(data.profile);
   useEffect(() => {
     setPf(data.profile);
@@ -39,7 +39,7 @@ export default function ProfileEditPage() {
         <div className="row" style={{ ["--gap" as string]: "8px" }}>{STATUS.map((r) => <Chip small key={r} on={pf.status === r} onClick={() => setPf({ ...pf, status: r })}>{r}</Chip>)}</div>
       </section>
       <div className="mob-bottom-wrap">
-        <button className="btn btn-primary block" onClick={() => { update((d) => ({ ...d, profile: pf })); router.push("/profile"); }}>저장하기</button>
+        <button className="btn btn-primary block" onClick={() => { saveProfile(pf); router.push("/profile"); }}>저장하기</button>
       </div>
     </div>
   );

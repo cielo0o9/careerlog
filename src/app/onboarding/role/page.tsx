@@ -13,7 +13,7 @@ const STATUS = ["이직 준비 중", "취업 준비 중", "커리어 관리"];
 
 export default function RolePage() {
   const router = useRouter();
-  const { data, update } = useStore();
+  const { data, saveProfile } = useStore();
   const [role, setRole] = useState(data.profile.role);
   const [years, setYears] = useState(data.profile.years);
   const [status, setStatus] = useState(data.profile.status);
@@ -40,7 +40,7 @@ export default function RolePage() {
       </section>
       <div className="row between">
         <Link href="/login" className="btn btn-secondary">이전</Link>
-        <button className="btn btn-primary" onClick={() => { update((d) => ({ ...d, profile: { ...d.profile, role, years, status } })); router.push("/onboarding/import"); }}>다음</button>
+        <button className="btn btn-primary" onClick={() => { saveProfile({ role, years, status }); router.push("/onboarding/import"); }}>다음</button>
       </div>
     </AuthShell>
   );

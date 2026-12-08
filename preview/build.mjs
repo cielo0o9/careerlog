@@ -17,6 +17,7 @@ await build({
     "next/server": "./preview/shims/stubs.ts",
     "@anthropic-ai/sdk": "./preview/shims/stubs.ts",
     "@supabase/supabase-js": "./preview/shims/stubs.ts",
+    "@portone/browser-sdk/v2": "./preview/shims/stubs.ts",
   },
   define: {
     "process.env.NODE_ENV": '"production"',
@@ -25,6 +26,10 @@ await build({
     "process.env.NEXT_PUBLIC_SUPABASE_URL": '""',
     "process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY": '""',
     "process.env.NEXT_PUBLIC_SITE_URL": '"https://fitfolio.kr"', // 미리보기용 예시 주소 (실제 도메인은 배포 때 정함)
+    "process.env.NEXT_PUBLIC_PORTONE_STORE_ID": '""',
+    "process.env.NEXT_PUBLIC_PORTONE_CHANNEL_KEY": '""',
+    "process.env.PORTONE_API_SECRET": '""',
+    "process.env.SUPABASE_SERVICE_ROLE_KEY": '""',
   },
   loader: { ".css": "empty" },
   plugins: [{

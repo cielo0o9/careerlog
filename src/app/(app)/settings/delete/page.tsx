@@ -10,8 +10,10 @@ const REASONS = ["이직을 마쳤어요", "기능이 부족해요", "기타"];
 
 export default function DeletePage() {
   const router = useRouter();
-  const { data, wipe } = useStore();
+  const { data, deleteAccount } = useStore();
   const [reason, setReason] = useState(REASONS[0]);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
   return (
     <>
       <PageHeader title="계정 삭제" back={{ href: "/settings/privacy", label: "개인정보 및 보안" }} />
@@ -34,7 +36,13 @@ export default function DeletePage() {
           </label>
         ))}
       </section>
-      <button className="btn btn-danger block" onClick={() => { wipe(); router.push("/"); }}>계정 삭제하기</button>
+      {err && <div className="notice warn small">{err}</div>}
+      <button className="btn btn-danger block" disabled={busy} onClick={async () => {
+        setBusy(true);
+        const ok = await deleteAccount();
+        setBusy(false);
+        if (ok) router.push("/"); else setErr("삭제하지 못했어요. 잠시 후 다시 해주세요.");
+      }}>{busy ? "삭제하는 중…" : "계정 삭제하기"}</button>
       <Link href="/settings/privacy" className="btn btn-secondary block">취소</Link>
     </>
   );

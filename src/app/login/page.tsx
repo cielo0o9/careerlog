@@ -2,23 +2,52 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { signInWith, signInWithEmail } from "@/lib/auth";
 import { useStore } from "@/lib/store";
 import { Field, Icon, Icon3D, Mark } from "@/components/ui";
 
 /**
- * 로그인. 지금은 버튼을 누르면 바로 로그인된 것으로 처리해요.
- * Supabase 연결 후 카카오·구글·이메일 로그인으로 바꿉니다. (CLAUDE.md "로그인 연결")
+ * 로그인
+ * - Supabase 연결 시: 카카오·구글은 해당 사이트로 갔다가 /auth/callback 으로 돌아오고, 이메일은 로그인 또는 가입
+ * - 연결 전(미리보기): 누르면 바로 로그인된 것으로 처리
  */
 export default function LoginPage() {
   const router = useRouter();
-  const { data, update } = useStore();
+  const { data, update, session, ready } = useStore();
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ tone: "warn" | "ok"; text: string } | null>(null);
 
-  function login() {
+  // 이미 로그인돼 있으면 바로 들어가기
+  useEffect(() => {
+    if (ready && session) router.replace(data.profile.onboarded ? "/home" : "/onboarding/role");
+  }, [ready, session, data.profile.onboarded, router]);
+
+  function demoLogin() {
     update((d) => ({ ...d, profile: { ...d.profile, loggedIn: true, email: email || d.profile.email } }));
     router.push(data.profile.onboarded ? "/home" : "/onboarding/role");
+  }
+
+  async function social(provider: "kakao" | "google") {
+    setMsg(null);
+    setBusy(true);
+    const r = await signInWith(provider);
+    if (r === null) return demoLogin();
+    if (!r.ok) { setBusy(false); setMsg({ tone: "warn", text: r.message }); }
+  }
+
+  async function login() {
+    setMsg(null);
+    if (!email.includes("@")) return setMsg({ tone: "warn", text: "이메일을 확인해 주세요." });
+    setBusy(true);
+    const r = await signInWithEmail(email, pw);
+    setBusy(false);
+    if (r === null) return demoLogin();
+    if (!r.ok) return setMsg({ tone: "warn", text: r.message });
+    if (r.needsConfirm) return setMsg({ tone: "ok", text: `${email} 로 인증 메일을 보냈어요. 메일의 링크를 누르면 시작돼요.` });
+    // 로그인 성공 → 위 useEffect 가 이동시켜요
   }
 
   return (
@@ -40,8 +69,8 @@ export default function LoginPage() {
           <h2 style={{ fontSize: 22, fontWeight: 700, marginTop: 8 }}>핏폴리오 시작하기</h2>
           <Link href="/welcome" className="small mobile-block" style={{ fontWeight: 600, textDecoration: "none" }}>처음이세요? 핏폴리오 소개 보기</Link>
           <p className="muted" style={{ marginBottom: 8 }}>경력 기록부터 맞춤 포트폴리오까지 한 곳에서</p>
-          <button className="btn btn-kakao block" onClick={login}>카카오로 계속하기</button>
-          <button className="btn btn-secondary block" onClick={login}>Google로 계속하기</button>
+          <button className="btn btn-kakao block" disabled={busy} onClick={() => social("kakao")}>카카오로 계속하기</button>
+          <button className="btn btn-secondary block" disabled={busy} onClick={() => social("google")}>Google로 계속하기</button>
           <div className="row small" style={{ color: "#9CA3AF", flexWrap: "nowrap", margin: "6px 0" }}>
             <span style={{ flex: 1, height: 1, background: "var(--line)" }} />또는 이메일<span style={{ flex: 1, height: 1, background: "var(--line)" }} />
           </div>
@@ -49,10 +78,12 @@ export default function LoginPage() {
             <Field label="이메일" type="email" value={email} onChange={setEmail} placeholder="you@example.com" />
             <Field label="비밀번호" type="password" value={pw} onChange={setPw} placeholder="8자 이상" />
             <div className="row" style={{ justifyContent: "flex-end" }}><Link href="/login/password" className="small" style={{ fontWeight: 600, textDecoration: "none" }}>비밀번호 찾기</Link></div>
-            <button className="btn btn-primary block" type="submit">계속하기</button>
+            {msg && <div className={`notice ${msg.tone} small`}>{msg.text}</div>}
+            <button className="btn btn-primary block" type="submit" disabled={busy}>{busy ? <span className="spin" /> : "계속하기"}</button>
+            <span className="t-cap muted center">처음이면 이 이메일로 바로 가입돼요</span>
           </form>
           <div className="notice info small" style={{ justifyContent: "center" }}><Icon name="lock" size={16} />입력한 경력은 AI 학습에 쓰지 않아요</div>
-          <p className="small center" style={{ color: "#9CA3AF" }}>계속하면 <Link href="/terms" style={{ color: "inherit" }}>이용약관</Link>과 <Link href="/terms" style={{ color: "inherit" }}>개인정보처리방침</Link>에 동의하게 됩니다.</p>
+          <p className="small center" style={{ color: "#9CA3AF" }}>계속하면 <Link href="/terms" style={{ color: "inherit" }}>이용약관</Link>과 <Link href="/terms?tab=privacy" style={{ color: "inherit" }}>개인정보처리방침</Link>에 동의하게 됩니다.</p>
         </div>
       </div>
     </div>

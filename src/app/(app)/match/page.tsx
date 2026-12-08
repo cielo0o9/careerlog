@@ -48,7 +48,7 @@ export default function MatchPage() {
     const res = await fetch("/api/ai/job", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ input }) });
     if (!res.ok) {
       const { error } = await res.json();
-      setError(error === "link_unreadable" ? "이 링크는 읽을 수 없어요. 공고 본문을 복사해서 붙여넣어 주세요." : "공고 내용이 너무 짧아요. 자격 요건이 보이도록 더 붙여넣어 주세요.");
+      setError(error === "limit" ? "오늘 AI 사용 횟수를 다 썼어요. 내일 다시 해주세요." : error === "link_unreadable" ? "이 링크는 읽을 수 없어요. 공고 본문을 복사해서 붙여넣어 주세요." : "공고 내용이 너무 짧아요. 자격 요건이 보이도록 더 붙여넣어 주세요.");
       setState("idle");
       return;
     }
@@ -60,6 +60,11 @@ export default function MatchPage() {
     addJob(jobA);
     setJob(jobA);
     const mr = await fetch("/api/ai/match", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ job: jobA, profile: data.profile, records: data.records }) });
+    if (!mr.ok) {
+      setError(mr.status === 429 ? "오늘 AI 사용 횟수를 다 썼어요. 내일 다시 해주세요." : "비교하지 못했어요. 잠시 후 다시 해주세요.");
+      setState("idle");
+      return;
+    }
     const m = (await mr.json()) as MatchOut;
     setMatch(m);
     setPicked(m.selected_records);

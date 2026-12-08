@@ -13,7 +13,7 @@ type Found = Omit<CareerRecord, "id" | "createdAt">;
 
 export default function ReviewPage() {
   const router = useRouter();
-  const { update } = useStore();
+  const { update, upsertRecord, saveProfile, session } = useStore();
   const [found, setFound] = useState<Found[]>([]);
   const [picked, setPicked] = useState<number[]>([]);
   const [source, setSource] = useState("");
@@ -32,7 +32,13 @@ export default function ReviewPage() {
     const now = Date.now();
     const recs: CareerRecord[] = found.filter((_, i) => picked.includes(i)).map((r, i) => ({ ...r, id: uid(), createdAt: new Date(now - i * 1000).toISOString() }));
     // 처음 가입이면 샘플 기록을 지우고 내 이력서 기록으로 시작해요
-    update((d) => ({ ...d, records: d.profile.onboarded ? [...recs, ...d.records] : recs, profile: { ...d.profile, onboarded: true } }));
+    if (session) {
+      // 계정 저장: 하나씩 계정에 저장
+      [...recs].reverse().forEach((r) => upsertRecord(r));
+      saveProfile({ onboarded: true });
+    } else {
+      update((d) => ({ ...d, records: d.profile.onboarded ? [...recs, ...d.records] : recs, profile: { ...d.profile, onboarded: true } }));
+    }
     router.push("/home");
   }
 
