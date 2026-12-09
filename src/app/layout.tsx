@@ -9,6 +9,7 @@ const DESC = "AI 질문에 답하면 경력이 정리되고, 공고 하나만 �
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
+  robots: process.env.NEXT_PUBLIC_LAUNCHED === "true" ? undefined : { index: false, follow: false },
   title: { default: TITLE, template: "%s | 핏폴리오" },
   description: DESC,
   applicationName: "핏폴리오",
