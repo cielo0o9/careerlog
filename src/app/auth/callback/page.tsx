@@ -14,13 +14,16 @@ export default function AuthCallback() {
   const router = useRouter();
   const { session, ready, data, sync } = useStore();
   const [failed, setFailed] = useState(false);
+  // 카카오·구글로 시작했는지 (아니면 메일 인증 링크로 들어온 것)
+  const [oauth, setOauth] = useState(false);
 
   useEffect(() => {
     const sb = supabase();
     if (!sb) { router.replace("/login"); return; }
+    try { setOauth(sessionStorage.getItem("fitfolio:oauth") === "1"); sessionStorage.removeItem("fitfolio:oauth"); } catch {}
     // 주소의 code 는 Supabase 클라이언트가 자동으로 처리해요(detectSessionInUrl). 오류가 담겨 오면 실패 표시
     if (new URLSearchParams(window.location.search).get("error")) setFailed(true);
-    const t = setTimeout(() => setFailed(true), 10000);
+    const t = setTimeout(() => setFailed(true), 6000);
     return () => clearTimeout(t);
   }, [router]);
 
@@ -34,8 +37,18 @@ export default function AuthCallback() {
       <Mark size={44} />
       {failed && !session ? (
         <>
-          <b>로그인을 마치지 못했어요</b>
-          <a href="/login" className="btn btn-light sm">다시 시도하기</a>
+          {oauth ? (
+            <>
+              <b>로그인을 마치지 못했어요</b>
+              <a href="/login" className="btn btn-light sm">다시 시도하기</a>
+            </>
+          ) : (
+            <>
+              <b>메일 인증이 끝났어요</b>
+              <p className="small muted">가입한 이메일과 비밀번호로 로그인해 주세요.</p>
+              <a href="/login" className="btn btn-primary sm">로그인하러 가기</a>
+            </>
+          )}
         </>
       ) : (
         <>

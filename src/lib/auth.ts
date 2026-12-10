@@ -19,6 +19,7 @@ export async function signInWith(provider: "kakao" | "google"): Promise<AuthResu
   if ((await providerEnabled(provider)) === false) {
     return { ok: false, message: `${provider === "kakao" ? "카카오" : "Google"} 로그인은 준비 중이에요. 이메일로 시작해 주세요.` };
   }
+  try { sessionStorage.setItem("fitfolio:oauth", "1"); } catch {}
   const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: callbackUrl() } });
   return error ? { ok: false, message: "로그인 창을 열지 못했어요. 잠시 후 다시 해주세요." } : { ok: true };
 }
