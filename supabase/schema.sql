@@ -9,6 +9,7 @@ create table if not exists public.waitlist (
   created_at timestamptz not null default now()
 );
 alter table public.waitlist enable row level security;
+drop policy if exists "누구나 신청 가능" on public.waitlist;
 create policy "누구나 신청 가능" on public.waitlist for insert to anon, authenticated with check (true);
 
 -- 프로필 (auth.users 와 1:1)
@@ -25,7 +26,11 @@ create table if not exists public.profiles (
   weekly_mail boolean not null default true, -- 주간 기록 알림 메일 받기
   created_at timestamptz not null default now()
 );
+-- 예전에 만든 표에도 새 칸을 채워 넣어요 (여러 번 실행해도 안전)
+alter table public.profiles add column if not exists email text not null default '';
+alter table public.profiles add column if not exists weekly_mail boolean not null default true;
 alter table public.profiles enable row level security;
+drop policy if exists "내 프로필" on public.profiles;
 create policy "내 프로필" on public.profiles for all to authenticated using (auth.uid() = id) with check (auth.uid() = id);
 
 -- 가입하면 프로필 자동 생성
@@ -56,6 +61,7 @@ create table if not exists public.records (
 );
 create index if not exists records_user_idx on public.records(user_id, created_at desc);
 alter table public.records enable row level security;
+drop policy if exists "내 기록" on public.records;
 create policy "내 기록" on public.records for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
 -- 분석한 공고
@@ -72,6 +78,7 @@ create table if not exists public.jobs (
   created_at timestamptz not null default now()
 );
 alter table public.jobs enable row level security;
+drop policy if exists "내 공고" on public.jobs;
 create policy "내 공고" on public.jobs for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
 -- 포트폴리오
@@ -95,7 +102,10 @@ create table if not exists public.portfolios (
   cover text,
   created_at timestamptz not null default now()
 );
+alter table public.portfolios add column if not exists is_public boolean not null default true;
+alter table public.portfolios add column if not exists redact jsonb;
 alter table public.portfolios enable row level security;
+drop policy if exists "내 포트폴리오" on public.portfolios;
 create policy "내 포트폴리오" on public.portfolios for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 -- 공개 링크는 아래 public_portfolio() 함수로만 읽어요. (테이블을 통째로 열지 않음)
 
@@ -112,6 +122,7 @@ create table if not exists public.payments (
   created_at timestamptz not null default now()
 );
 alter table public.payments enable row level security;
+drop policy if exists "내 결제 읽기" on public.payments;
 create policy "내 결제 읽기" on public.payments for select to authenticated using (auth.uid() = user_id);
 -- 결제 insert/update 는 서버(service role)에서만 합니다. 클라이언트 정책을 일부러 만들지 않았어요.
 
