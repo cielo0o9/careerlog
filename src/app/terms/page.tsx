@@ -1,5 +1,6 @@
 "use client";
 
+import { CompanyInfo } from "@/components/CompanyInfo";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
@@ -67,6 +68,7 @@ function TermsInner() {
           </div>
         ))}
       </section>
+      <CompanyInfo />
     </AuthShell>
   );
 }

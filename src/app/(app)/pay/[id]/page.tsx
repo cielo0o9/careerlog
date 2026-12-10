@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CompanyInfo } from "@/components/CompanyInfo";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
@@ -145,6 +146,7 @@ function PayInner() {
           {!LIVE && <div className="notice warn small">지금은 테스트 결제예요. 실제 돈이 나가지 않아요.</div>}
           <Link href="/terms" className="small muted">환불 규정 보기</Link>
           <span className="t-cap muted">결제는 KG이니시스를 통해 안전하게 처리돼요. 7일 이내, 내보내기 전이면 전액 환불돼요.</span>
+          <CompanyInfo />
         </section>
       </div>
     </>
