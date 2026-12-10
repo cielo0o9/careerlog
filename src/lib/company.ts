@@ -19,7 +19,7 @@ export const COMPANY = {
 export function companyLines(): [string, string][] {
   const c = COMPANY;
   return ([
-    ["상호", c.name], ["대표", c.ceo], ["사업자등록번호", c.bizNo], ["통신판매업 신고", c.ecommerceNo],
+    ["상호", c.name], ["대표", c.ceo], ["사업자등록번호", c.bizNo], ["통신판매업 신고", c.ecommerceNo || "신고 준비 중"],
     ["주소", c.address], ["문의", [c.email, c.phone].filter(Boolean).join(" · ")], ["호스팅", c.hosting],
   ] as [string, string][]).filter(([, v]) => v);
 }
