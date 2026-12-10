@@ -14,16 +14,18 @@ import { Field, Icon, Icon3D, Mark } from "@/components/ui";
  */
 export default function LoginPage() {
   const router = useRouter();
-  const { data, update, session, ready } = useStore();
+  const { data, update, session, ready, signOut } = useStore();
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: "warn" | "ok"; text: string } | null>(null);
+  // 이 화면에서 로그인했을 때만 바로 이동해요. 이미 로그인된 채로 들어오면 안내를 보여줘요.
+  const [justLoggedIn, setJustLoggedIn] = useState(false);
+  const next = data.profile.onboarded ? "/home" : "/onboarding/role";
 
-  // 이미 로그인돼 있으면 바로 들어가기
   useEffect(() => {
-    if (ready && session) router.replace(data.profile.onboarded ? "/home" : "/onboarding/role");
-  }, [ready, session, data.profile.onboarded, router]);
+    if (ready && session && justLoggedIn) router.replace(next);
+  }, [ready, session, justLoggedIn, next, router]);
 
   function demoLogin() {
     update((d) => ({ ...d, profile: { ...d.profile, loggedIn: true, email: email || d.profile.email } }));
@@ -47,7 +49,7 @@ export default function LoginPage() {
     if (r === null) return demoLogin();
     if (!r.ok) return setMsg({ tone: "warn", text: r.message });
     if (r.needsConfirm) return setMsg({ tone: "ok", text: `${email} 로 인증 메일을 보냈어요. 메일의 링크를 누르면 시작돼요.` });
-    // 로그인 성공 → 위 useEffect 가 이동시켜요
+    setJustLoggedIn(true); // 로그인 성공 → 위 useEffect 가 이동시켜요
   }
 
   return (
@@ -69,6 +71,15 @@ export default function LoginPage() {
           <h2 style={{ fontSize: 22, fontWeight: 700, marginTop: 8 }}>핏폴리오 시작하기</h2>
           <Link href="/welcome" className="small mobile-block" style={{ fontWeight: 600, textDecoration: "none" }}>처음이세요? 핏폴리오 소개 보기</Link>
           <p className="muted" style={{ marginBottom: 8 }}>경력 기록부터 맞춤 포트폴리오까지 한 곳에서</p>
+          {ready && session && !justLoggedIn && (
+            <div className="card stack" style={{ ["--gap" as string]: "10px", padding: 16 }}>
+              <p className="small"><b>{session.user?.email || "이 계정"}</b>으로 로그인돼 있어요.</p>
+              <div className="row" style={{ flexWrap: "nowrap" }}>
+                <button className="btn btn-primary" style={{ flex: 1 }} onClick={() => router.replace(next)}>이어서 하기</button>
+                <button className="btn btn-secondary" style={{ flex: 1 }} disabled={busy} onClick={async () => { setBusy(true); await signOut(); setBusy(false); }}>다른 계정으로</button>
+              </div>
+            </div>
+          )}
           <button className="btn btn-kakao block" disabled={busy} onClick={() => social("kakao")}>카카오로 계속하기</button>
           <button className="btn btn-secondary block" disabled={busy} onClick={() => social("google")}>Google로 계속하기</button>
           <div className="row small" style={{ color: "#9CA3AF", flexWrap: "nowrap", margin: "6px 0" }}>
