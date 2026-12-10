@@ -15,8 +15,27 @@ export type AuthResult = { ok: true; needsConfirm?: boolean } | { ok: false; mes
 export async function signInWith(provider: "kakao" | "google"): Promise<AuthResult | null> {
   const sb = supabase();
   if (!sb) return null;
+  // Supabase 에서 아직 켜지 않은 방식이면, 오류 페이지로 보내지 않고 안내만 해요
+  if ((await providerEnabled(provider)) === false) {
+    return { ok: false, message: `${provider === "kakao" ? "카카오" : "Google"} 로그인은 준비 중이에요. 이메일로 시작해 주세요.` };
+  }
   const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo: callbackUrl() } });
   return error ? { ok: false, message: "로그인 창을 열지 못했어요. 잠시 후 다시 해주세요." } : { ok: true };
+}
+
+/** Supabase 공개 설정에서 이 로그인 방식이 켜져 있는지 (확인 못 하면 undefined) */
+async function providerEnabled(provider: string): Promise<boolean | undefined> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return undefined;
+  try {
+    const r = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: key } });
+    if (!r.ok) return undefined;
+    const j = (await r.json()) as { external?: Record<string, boolean> };
+    return j.external?.[provider];
+  } catch {
+    return undefined;
+  }
 }
 
 /**
